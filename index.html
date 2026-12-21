@@ -6,7 +6,7 @@
     <title>ZeroShot AI | Agentic AI for Computational Lithography</title>
     <meta
       name="description"
-      content="ZeroShot AI 专注半导体晶圆制造端计算光刻。ZeroShot Agent 原生操作 Calibre、专精 SVRF 规则工程，实现 OPC Recipe 自主迭代与全区域 EPE 协同收敛。"
+      content="ZeroShot AI 专注晶圆制造端计算光刻。ZeroShot Agent 原生操作 Calibre、专精 SVRF 规则工程，实现 OPC Recipe 自主迭代与工程记忆自进化。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header" data-header>
+    <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="ZeroShot AI">
           <span class="brand-mark" aria-hidden="true">
@@ -38,10 +38,9 @@
 
         <nav class="main-nav" data-nav>
           <a href="#film" data-i18n="nav.film">产品视频</a>
-          <a href="#manufacturing" data-i18n="nav.mfg">制造端专注</a>
-          <a href="#capabilities" data-i18n="nav.cap">核心能力</a>
-          <a href="#workflow" data-i18n="nav.loop">自主闭环</a>
-          <a href="#evolution" data-i18n="nav.evo">工程记忆</a>
+          <a href="#capabilities" data-i18n="nav.cap">制造端能力</a>
+          <a href="#research" data-i18n="nav.res">研究与开源</a>
+          <a href="#contact" data-i18n="nav.contact">联系我们</a>
         </nav>
 
         <div class="header-tools">
@@ -50,17 +49,16 @@
             <span class="lang-sep">/</span>
             <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
           </div>
-          <a class="btn btn-sm btn-primary" href="#contact" data-i18n="nav.contact">预约交流</a>
         </div>
       </div>
     </header>
 
     <main id="top">
-      <!-- HERO + CINEMA VIDEO THEATER (DARK LITHOGRAPHY ZONE) -->
+      <!-- 1. HERO + OFFICIAL FILM -->
       <section class="hero-section" id="film">
         <div class="hero-ambient" aria-hidden="true"></div>
         <div class="container hero-container">
-          <div class="hero-copy reveal">
+          <div class="hero-copy">
             <div class="eyebrow-pill">
               <span class="pulse-dot"></span>
               <span data-i18n="hero.eyebrow">专注晶圆制造端 · COMPUTATIONAL LITHOGRAPHY</span>
@@ -69,32 +67,20 @@
               面向制造端计算光刻的<br />自主智能体
             </h1>
             <p class="hero-subtitle" data-i18n="hero.subtitle">
-              ZeroShot Agent 深入晶圆制造与掩模合成核心环节——基于 SVRF 专项后训练模型，原生驱动 Calibre 完成 OPC Recipe 编写、MRC 掩模规则检查、异常自愈与全区域 EPE 协同收敛。
+              ZeroShot Agent 原生操作 Calibre 与 SVRF 规则体系，面向晶圆代工与掩模制造端，自主完成 OPC Recipe 迭代、MRC 检查与全区域 EPE 收敛。
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary btn-lg" data-play-hero>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M4 2.8v10.4L13.2 8 4 2.8z" />
                 </svg>
-                <span data-i18n="hero.ctaPlay">观看完整演示视频 (01:14)</span>
+                <span data-i18n="hero.ctaPlay">观看演示视频 (01:14)</span>
               </button>
-              <a class="btn btn-ghost btn-lg" href="#workflow" data-i18n="hero.ctaLoop">查看制造端闭环</a>
+              <a class="btn btn-ghost btn-lg" href="#research" data-i18n="hero.ctaRes">查看 VPEvolve 与 EnMem</a>
             </div>
           </div>
 
-          <div class="video-theater reveal" data-video-shell>
-            <div class="video-chrome">
-              <div class="chrome-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="chrome-label">
-                <span class="mono">ZeroShot Agent</span>
-                <span class="chrome-divider">·</span>
-                <span data-i18n="video.chromeSub">Agentic AI for Computational Lithography</span>
-              </div>
-              <div class="chrome-badge mono">1080p HD · 01:14</div>
-            </div>
-
+          <div class="video-theater">
             <div class="video-stage">
               <video
                 id="hero-video"
@@ -118,171 +104,79 @@
                     <path d="M8 5.14v13.72L19 12 8 5.14z" />
                   </svg>
                 </span>
-                <span class="play-caption" data-i18n="video.playHint">点击播放 ZeroShot Agent 官方演示</span>
+                <span class="play-caption" data-i18n="video.playHint">点击播放 ZeroShot Agent 官方演示 (1080p)</span>
               </button>
             </div>
           </div>
 
-          <div class="telemetry-strip reveal">
+          <div class="telemetry-strip">
             <div class="telemetry-item">
               <span class="telemetry-value mono">SVRF Expert</span>
-              <span class="telemetry-label" data-i18n="stat.svrf">SVRF 专项后训练智能体模型</span>
+              <span class="telemetry-label" data-i18n="stat.svrf">SVRF 专项后训练模型</span>
             </div>
             <div class="telemetry-item">
               <span class="telemetry-value mono">Calibre Native</span>
-              <span class="telemetry-label" data-i18n="stat.calibre">原生调度 OPC / SRAF / MRC / OPCV</span>
+              <span class="telemetry-label" data-i18n="stat.calibre">原生调度 OPC / SRAF / MRC</span>
             </div>
             <div class="telemetry-item">
               <span class="telemetry-value mono">441,622</span>
-              <span class="telemetry-label" data-i18n="stat.points">全区域固定测点全局监控</span>
+              <span class="telemetry-label" data-i18n="stat.points">全区域固定测点协同优化</span>
             </div>
             <div class="telemetry-item">
               <span class="telemetry-value mono">18.05 → 7.74 nm</span>
-              <span class="telemetry-label" data-i18n="stat.epe">实测关键边 |EPE| 偏差减半以上</span>
+              <span class="telemetry-label" data-i18n="stat.epe">实测关键边 |EPE| 减半以上</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 1: MANUFACTURING-SIDE FOCUS (LIGHT CLEANROOM ZONE) -->
-      <section class="section section-light" id="manufacturing">
+      <!-- 2. MANUFACTURING-SIDE CAPABILITIES (CLEAN 3-CARD LAYOUT) -->
+      <section class="section section-light" id="capabilities">
         <div class="container">
-          <div class="section-header reveal">
-            <p class="section-eyebrow mono" data-i18n="mfg.eyebrow">WHY MANUFACTURING-SIDE</p>
-            <h2 class="section-title" data-i18n="mfg.title">深耕晶圆制造端，直面真实物理光刻边界</h2>
-            <p class="section-desc" data-i18n="mfg.desc">
-              不同于芯片前端设计工具，制造端计算光刻直接决定晶圆上的真实成像精度与良率窗口。从目标版图到可制造掩模图形，每一步都受光学衍射、刻蚀效应与掩模制造规则（MRC）的严格制约。
-            </p>
-          </div>
-
-          <div class="mfg-grid">
-            <article class="mfg-feature-card reveal">
-              <div class="mfg-media">
-                <img
-                  src="./assets/still-mask-geometry.jpg"
-                  alt="Mask synthesis geometry"
-                  loading="lazy"
-                />
-              </div>
-              <div class="mfg-body">
-                <span class="tag mono">MASK SYNTHESIS</span>
-                <h3 data-i18n="mfg.c1.title">目标版图 ≠ 掩模图形</h3>
-                <p data-i18n="mfg.c1.desc">
-                  在先进工艺节点下，为补偿光学邻近效应，掩模上的图形与目标硅片轮廓截然不同。ZeroShot Agent 理解光刻成像机理，在严格遵守 MRC 规则前提下自主调整分段、拐角补偿与 SRAF 辅助图形。
-                </p>
-              </div>
-            </article>
-
-            <article class="mfg-feature-card reveal">
-              <div class="mfg-media">
-                <img
-                  src="./assets/still-optical-stack.jpg"
-                  alt="Computational lithography projection optics"
-                  loading="lazy"
-                />
-              </div>
-              <div class="mfg-body">
-                <span class="tag mono">PROCESS WINDOW &amp; YIELD</span>
-                <h3 data-i18n="mfg.c2.title">为量产工艺窗口与良率而生</h3>
-                <p data-i18n="mfg.c2.desc">
-                  面向 Foundry、Mask Shop 与 OPC 工艺团队的真实产线环境，围绕 EPE 边沿放置误差、PV Band 工艺窗口与全芯片热点收敛持续迭代，而非停留在单点仿真演示。
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="mfg-pillars reveal">
-            <div class="pillar">
-              <span class="pillar-num mono">01</span>
-              <h4 data-i18n="mfg.p1.t">无缝融入现有产线流程</h4>
-              <p data-i18n="mfg.p1.d">直接读写标准 SVRF / OPC Recipe 与光学模型配置，不改变工厂既有的签核工具链与验证基准。</p>
-            </div>
-            <div class="pillar">
-              <span class="pillar-num mono">02</span>
-              <h4 data-i18n="mfg.p2.t">数据与工艺模型不出厂</h4>
-              <p data-i18n="mfg.p2.d">面向制造端高保密要求设计，支持本地化 / 产线内网私有部署，全面保护 PDK、光刻模型与 Recipe 资产。</p>
-            </div>
-            <div class="pillar">
-              <span class="pillar-num mono">03</span>
-              <h4 data-i18n="mfg.p3.t">你定目标，Agent 跑通迭代</h4>
-              <p data-i18n="mfg.p3.d">工程师专注定义工艺指标与边界约束，把耗时数周的 Recipe 调参、报错排查与多轮回归交给 ZeroShot Agent 自主推进。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: FOUR CORE CAPABILITIES (LIGHT ZONE) -->
-      <section class="section section-tint" id="capabilities">
-        <div class="container">
-          <div class="section-header reveal">
-            <p class="section-eyebrow mono" data-i18n="cap.eyebrow">CORE CAPABILITIES</p>
-            <h2 class="section-title" data-i18n="cap.title">ZeroShot Agent 四大核心能力</h2>
+          <div class="section-header">
+            <p class="section-eyebrow mono" data-i18n="cap.eyebrow">MANUFACTURING-FIRST</p>
+            <h2 class="section-title" data-i18n="cap.title">专注晶圆制造端，跑通真实光刻闭环</h2>
             <p class="section-desc" data-i18n="cap.desc">
-              围绕制造端 OPC 工程师的真实日常，把大模型推理能力沉淀为可执行、可验证、可进化的计算光刻工程闭环。
+              不做泛泛的设计辅助，直接扎根掩模合成与计算光刻产线——支持私有化部署，数据与工艺模型不出厂。
             </p>
           </div>
 
-          <div class="cap-grid">
-            <article class="cap-card reveal">
-              <div class="cap-visual">
-                <img src="./assets/still-svrf-expert.jpg" alt="SVRF Expert ZeroShot Agentic Model" loading="lazy" />
+          <div class="cards-3">
+            <article class="simple-card">
+              <div class="card-media">
+                <img src="./assets/still-calibre.jpg" alt="Native Calibre and SVRF execution" loading="lazy" />
               </div>
-              <div class="cap-content">
-                <div class="cap-meta">
-                  <span class="cap-index mono">01</span>
-                  <span class="cap-badge mono">SVRF Expert</span>
-                </div>
-                <h3 data-i18n="cap.c1.t">SVRF 专项后训练模型</h3>
+              <div class="card-body">
+                <span class="tag mono">SVRF + CALIBRE</span>
+                <h3 data-i18n="cap.c1.t">原生操作 Calibre，自动排错重跑</h3>
                 <p data-i18n="cap.c1.d">
-                  针对 SVRF 语法、DenseOPC 选项与光刻验证规则进行专项后训练，精准掌控 <code>jog_freeze</code>、<code>max_opc_move</code>、<code>max_iter_movement</code>、<code>SRAF</code> 与 <code>OPCV</code> 配置，既能独立编写也能持续迭代复杂 Recipe。
+                  基于 SVRF 专项后训练模型直接编写并调优 OPC Recipe，自动执行 MRC 检查与光刻仿真；遇到作业失败（如 LTH10）自动改脚本并重跑直至完成。
                 </p>
               </div>
             </article>
 
-            <article class="cap-card reveal">
-              <div class="cap-visual">
-                <img src="./assets/still-calibre.jpg" alt="Native Calibre integration" loading="lazy" />
+            <article class="simple-card">
+              <div class="card-media">
+                <img src="./assets/still-epe-774.jpg" alt="Full-region EPE convergence" loading="lazy" />
               </div>
-              <div class="cap-content">
-                <div class="cap-meta">
-                  <span class="cap-index mono">02</span>
-                  <span class="cap-badge mono">Calibre Native</span>
-                </div>
-                <h3 data-i18n="cap.c2.t">原生操作 Calibre 作业闭环</h3>
+              <div class="card-body">
+                <span class="tag mono">GLOBAL EPE</span>
+                <h3 data-i18n="cap.c2.t">441,622 测点全局权衡收敛</h3>
                 <p data-i18n="cap.c2.d">
-                  原生调用 Calibre 执行光刻成像预测、OPC 修正与 MRC 掩模规则检查。遇到作业失败（如 <code>LTH10</code> 配置或脚本报错）时自动解析日志、定位缺陷、改好脚本并重新运行直至 <code>Run complete</code>。
+                  实测将目标边 |EPE| 从 18.05 nm 降至 7.74 nm，同时扫描整片区域捕捉相邻边副作用，主动发起成对边协同优化，守住量产工艺窗口。
                 </p>
               </div>
             </article>
 
-            <article class="cap-card reveal">
-              <div class="cap-visual">
-                <img src="./assets/still-epe-774.jpg" alt="EPE reduction from 18.05nm to 7.74nm" loading="lazy" />
+            <article class="simple-card">
+              <div class="card-media">
+                <img src="./assets/still-self-evolution-light.jpg" alt="Engineering Memory and Self-Evolution" loading="lazy" />
               </div>
-              <div class="cap-content">
-                <div class="cap-meta">
-                  <span class="cap-index mono">03</span>
-                  <span class="cap-badge mono">Global Trade-off</span>
-                </div>
-                <h3 data-i18n="cap.c3.t">全区域 EPE 协同权衡</h3>
+              <div class="card-body">
+                <span class="tag mono">SELF-EVOLUTION</span>
+                <h3 data-i18n="cap.c3.t">工程记忆沉淀，越用越准</h3>
                 <p data-i18n="cap.c3.d">
-                  实测可将目标边 <code>|EPE|</code> 从 <strong>18.05 nm</strong> 降至 <strong>7.74 nm</strong>（偏差缩小超一半）；同时自动扫描周边 <strong>441,622</strong> 个固定测点，识别相邻边副作用（如 B 边由 10.47 nm 升至 14.90 nm），主动发起成对边协同优化。
-                </p>
-              </div>
-            </article>
-
-            <article class="cap-card reveal">
-              <div class="cap-visual">
-                <img src="./assets/still-self-evolution-light.jpg" alt="Self-Evolution engineering loop" loading="lazy" />
-              </div>
-              <div class="cap-content">
-                <div class="cap-meta">
-                  <span class="cap-index mono">04</span>
-                  <span class="cap-badge mono">Self-Evolution</span>
-                </div>
-                <h3 data-i18n="cap.c4.t">记住结果，持续更新策略</h3>
-                <p data-i18n="cap.c4.d">
-                  每一次 Recipe 改动与 Calibre 实测结果都会沉淀为结构化工程记忆——记住哪些参数改动有效、又在哪些图形区域失效，让下一轮、下一层的第一步策略更精准。
+                  记住每一轮改动在哪里有效、在哪里失效，把产线调参经验转化为下一层、下一节点更好的第一步策略，持续缩短收敛周期。
                 </p>
               </div>
             </article>
@@ -290,135 +184,97 @@
         </div>
       </section>
 
-      <!-- SECTION 3: INTERACTIVE CLOSED-LOOP WORKFLOW (DARK PRECISION ZONE) -->
-      <section class="section section-dark" id="workflow">
+      <!-- 3. RESEARCH & OPEN RELEASES (VPEVOLVE + ENMEM) -->
+      <section class="section section-tint" id="research">
         <div class="container">
-          <div class="section-header reveal">
-            <p class="section-eyebrow mono" data-i18n="loop.eyebrow">AUTONOMOUS MANUFACTURING LOOP</p>
-            <h2 class="section-title" data-i18n="loop.title">从「作业失败」到「全局收敛」的自主工程闭环</h2>
-            <p class="section-desc" data-i18n="loop.desc">
-              点击下方任意阶段，查看 ZeroShot Agent 在制造端 OPC 迭代中的真实执行逻辑与关键指标。
+          <div class="section-header">
+            <p class="section-eyebrow mono" data-i18n="res.eyebrow">RESEARCH &amp; OPEN RELEASES</p>
+            <h2 class="section-title" data-i18n="res.title">核心研究与开源模型</h2>
+            <p class="section-desc" data-i18n="res.desc">
+              围绕制造端计算光刻的自主迭代与物理直觉建模，我们公开发布了 VPEvolve 方法基准与 EnMem 开源权重。
             </p>
           </div>
 
-          <div class="loop-shell reveal">
-            <div class="loop-steps" role="tablist" aria-label="Manufacturing closed loop steps">
-              <button type="button" class="loop-step is-active" data-loop-step="0" role="tab" aria-selected="true">
-                <span class="step-num mono">01</span>
-                <span class="step-text">
-                  <strong data-i18n="loop.s1.t">编写 OPC Recipe</strong>
-                  <small data-i18n="loop.s1.s">SVRF 规则与参数初始化</small>
-                </span>
-              </button>
-              <button type="button" class="loop-step" data-loop-step="1" role="tab" aria-selected="false">
-                <span class="step-num mono">02</span>
-                <span class="step-text">
-                  <strong data-i18n="loop.s2.t">原生运行与异常自愈</strong>
-                  <small data-i18n="loop.s2.s">Calibre / MRC / LTH10 自动修复</small>
-                </span>
-              </button>
-              <button type="button" class="loop-step" data-loop-step="2" role="tab" aria-selected="false">
-                <span class="step-num mono">03</span>
-                <span class="step-text">
-                  <strong data-i18n="loop.s3.t">441,622 测点全区诊断</strong>
-                  <small data-i18n="loop.s3.s">捕捉局部改善与相邻边副作用</small>
-                </span>
-              </button>
-              <button type="button" class="loop-step" data-loop-step="3" role="tab" aria-selected="false">
-                <span class="step-num mono">04</span>
-                <span class="step-text">
-                  <strong data-i18n="loop.s4.t">成对协同与策略进化</strong>
-                  <small data-i18n="loop.s4.s">工程记忆驱动下一轮更优起步</small>
-                </span>
-              </button>
-            </div>
-
-            <div class="loop-detail" data-loop-panel>
-              <div class="detail-visual">
-                <img src="./assets/still-svrf-expert.jpg" alt="Workflow step visual" data-loop-img />
+          <div class="cards-2">
+            <!-- VPEvolve -->
+            <article class="research-card">
+              <div class="research-media research-media-contain">
+                <img src="./assets/vpevolve-paradigm.png" alt="VPEvolve paradigm diagram" loading="lazy" />
               </div>
-              <div class="detail-info">
-                <span class="detail-badge mono" data-loop-badge>STAGE 01 · SVRF RECIPE</span>
-                <h3 data-loop-title>针对工艺层编写与调优 SVRF OPC Recipe</h3>
-                <p data-loop-desc>
-                  基于 SVRF 专项后训练能力，直接理解金属层目标图形、SRAF 辅助图形与工艺窗口条件，输出结构规范、可直接交付 Calibre 执行的 OPC 规则脚本。
+              <div class="research-body">
+                <div class="research-top">
+                  <span class="tag mono">FRAMEWORK</span>
+                  <span class="metric-pill mono">Poly19 &amp; Metal45 · 20-Window</span>
+                </div>
+                <h3>VPEvolve</h3>
+                <p data-i18n="res.vp.d">
+                  面向计算光刻的自主 OPC Recipe 演化框架。结合全局参数修复、局部图形微调与商业光刻工具实测闭环，将分散的个人经验沉淀为可复用的工艺技能库。
                 </p>
-                <pre class="code-snippet mono" data-loop-code>denseopc_options METAL_OPTS {
-  jog_freeze        0.010
-  jog_ignore_metric 0.007
-  max_opc_move      0.05
-  max_iter_movement 0.007
-}</pre>
+                <div class="research-links">
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href="https://vpevolve.github.io/vpevolve/"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-i18n="res.vp.btn"
+                  >
+                    项目主页 &amp; 实测回放 ↗
+                  </a>
+                </div>
               </div>
-            </div>
+            </article>
+
+            <!-- EnMem -->
+            <article class="research-card">
+              <div class="research-media">
+                <img src="./assets/still-self-evolution-dark.jpg" alt="EnMem Engineering Memory model" loading="lazy" />
+              </div>
+              <div class="research-body">
+                <div class="research-top">
+                  <span class="tag mono">OPEN WEIGHTS</span>
+                  <span class="metric-pill mono">435M · 82.43% Unseen Top-1 Hit</span>
+                </div>
+                <h3>EnMem-VPE-435M</h3>
+                <p data-i18n="res.em.d">
+                  编译式物理 OPC 直觉与工程记忆模型。基于 15,274 条真实光刻试错轨迹持续训练，在零泄露的未见高密度版图（very_dense OOD）上实现 82.43% Top-1 命中率与 0.814 Regret。
+                </p>
+                <div class="research-links">
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href="https://huggingface.co/Tianyihaha12138/EnMem-VPE-435M"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-i18n="res.em.btn"
+                  >
+                    Hugging Face 模型权重 ↗
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: MEMORY & SELF-EVOLUTION (DARK FEATURE BAND) -->
-      <section class="section section-dark section-evolution" id="evolution">
-        <div class="container">
-          <div class="evo-grid reveal">
-            <div class="evo-copy">
-              <p class="section-eyebrow mono" data-i18n="evo.eyebrow">MEMORY &amp; SELF-EVOLUTION</p>
-              <h2 class="section-title" data-i18n="evo.title">越用越懂你们产线的工艺直觉</h2>
-              <p class="section-desc" data-i18n="evo.desc">
-                在晶圆厂，资深 OPC 工程师最宝贵的资产是跨批次、跨工艺层积累的调参经验。ZeroShot Agent 将每一次成功收敛与局部回退都写入「工程记忆」，并在后续任务中实现自进化。
-              </p>
-
-              <div class="evo-points">
-                <div class="evo-point">
-                  <h4 data-i18n="evo.p1.t">Engineering Memory · 工程记忆</h4>
-                  <p data-i18n="evo.p1.d">精确记录「哪一条 SVRF 改动让关键边 EPE 下降、又在哪些对称边引发了偏差反弹」，形成可追溯的工艺知识库。</p>
-                </div>
-                <div class="evo-point">
-                  <h4 data-i18n="evo.p2.t">Self-Evolution · 策略自进化</h4>
-                  <p data-i18n="evo.p2.d">沉淀下来的经验会直接改变 Agent 面对新任务时的第一步策略，持续缩短新工艺节点与新掩模层的收敛周期。</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="evo-media">
-              <img
-                src="./assets/still-self-evolution-dark.jpg"
-                alt="ZeroShot Agent Self-Evolution"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: FINALE & CONTACT (LIGHT CLEANROOM SIGN-OFF) -->
-      <section class="section section-contact" id="contact">
-        <div class="container">
-          <div class="contact-card reveal">
-            <div class="contact-visual">
-              <img src="./assets/still-title-light.jpg" alt="ZeroShot Agent — Agentic AI for Computational Lithography" loading="lazy" />
-            </div>
-            <div class="contact-body">
-              <p class="section-eyebrow mono" data-i18n="contact.eyebrow">WORK WITH ZEROSHOT AI</p>
-              <h2 class="contact-title" data-i18n="contact.title">你定目标，ZeroShot Agent 自主迭代。</h2>
-              <p class="contact-desc" data-i18n="contact.desc">
-                欢迎晶圆代工厂（Foundry）、掩模厂（Mask Shop）与计算光刻 / OPC 工程团队联系我们，预约基于真实版图与 Calibre 流程的技术演示与联合评估。
-              </p>
-              <div class="contact-actions">
-                <a class="btn btn-primary btn-lg" href="mailto:contact@zeroshot-ai.com" data-i18n="contact.emailBtn">
-                  发送邮件预约演示
-                </a>
-                <a
-                  class="btn btn-outline btn-lg"
-                  href="https://github.com/zeroshot-ai-shanghai"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub · zeroshot-ai-shanghai
-                </a>
-              </div>
-              <p class="contact-note mono" data-i18n="contact.note">
-                Shanghai, China · On-Premise Fab Deployment Ready
-              </p>
-            </div>
+      <!-- 4. SIMPLE CONTACT -->
+      <section class="section section-dark section-contact" id="contact">
+        <div class="container contact-box">
+          <p class="section-eyebrow mono" data-i18n="contact.eyebrow">CONTACT</p>
+          <h2 class="section-title" data-i18n="contact.title">你定目标，ZeroShot Agent 自主迭代。</h2>
+          <p class="section-desc contact-desc" data-i18n="contact.desc">
+            欢迎晶圆代工厂（Foundry）、掩模厂（Mask Shop）与计算光刻 / OPC 团队预约技术演示与私有化评估。
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="mailto:contact@zeroshot-ai.com" data-i18n="contact.emailBtn">
+              联系我们 · contact@zeroshot-ai.com
+            </a>
+            <a
+              class="btn btn-ghost btn-lg"
+              href="https://github.com/zeroshot-ai-shanghai"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub · zeroshot-ai-shanghai
+            </a>
           </div>
         </div>
       </section>
@@ -426,13 +282,8 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-brand">
-          <span class="brand-name">ZeroShot AI</span>
-          <span class="footer-sub" data-i18n="footer.sub">Agentic AI for Computational Lithography</span>
-        </div>
-        <div class="footer-meta">
-          <span>© 2026 ZeroShot AI Shanghai. All rights reserved.</span>
-        </div>
+        <span class="brand-name">ZeroShot AI · Shanghai</span>
+        <span>© 2026 ZeroShot AI. Agentic AI for Computational Lithography.</span>
       </div>
     </footer>
 
