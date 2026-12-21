@@ -522,10 +522,8 @@ img {
 .wiper-stage {
   position: relative;
   width: 100%;
-  max-width: 720px;
-  aspect-ratio: 1 / 1;
-  max-height: 520px;
-  margin: 0 auto;
+  aspect-ratio: 16 / 10;
+  max-height: 680px;
   border-radius: 16px;
   overflow: hidden;
   background: #ffffff;
@@ -539,6 +537,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 42%;
   pointer-events: none;
 }
 
@@ -606,24 +605,19 @@ img {
 /* Layer Stage */
 .layer-stage {
   width: 100%;
-  max-width: 720px;
-  aspect-ratio: 1 / 1;
-  max-height: 520px;
-  margin: 0 auto;
+  aspect-ratio: 16 / 10;
+  max-height: 680px;
   border-radius: 16px;
   overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--line-strong);
-  padding: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .layer-stage img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .box-footer {
