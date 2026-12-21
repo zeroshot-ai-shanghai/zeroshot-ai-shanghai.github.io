@@ -1,149 +1,166 @@
 (() => {
   const i18n = {
     zh: {
-      "nav.film": "演示视频",
-      "nav.layers": "物理层实测",
-      "nav.enmem": "工程记忆",
+      "nav.lab": "实测交互",
+      "nav.mem": "工程记忆",
       "nav.contact": "联系我们",
-      "hero.eyebrow": "ZEROSHOT CO., LTD · 专注晶圆制造端",
-      "hero.title": "更好的 Recipe。<br />更锐利的成像。<br /><em>沉淀为产线直觉。</em>",
-      "hero.deck":
-        "ZeroShot Agent 面向半导体制造端计算光刻——原生操作 Calibre 与 SVRF，结合自主 OPC 演化（VPEvolve）与编译式工程记忆（EnMem），持续收敛掩模与光刻工艺窗口。",
-      "hero.ctaPlay": "观看演示视频",
-      "hero.ctaLayers": "探索实测物理层 ↓",
-      "hero.meta": "Computational Lithography <span>/</span> Foundry &amp; Mask Synthesis <span>/</span> Shanghai",
-      "hero.stackNote": "真实 Calibre 实测金属层多层物理证据",
-      "sig.1": "原生编写 Recipe、查 MRC、遇错自愈重跑",
-      "sig.2": "关键边偏差大幅收敛，同步权衡全区域副作用",
-      "sig.3": "VPEvolve 最大 EPE 显著优于原生大模型",
-      "sig.4": "EnMem 在未见高密度版图上的 Top-1 命中率",
-      "film.title": "你定目标。<br /><em>Agent 自主迭代。</em>",
-      "film.desc":
-        "完整展示 ZeroShot Agent 如何在真实 Calibre 制造环境中编写 SVRF Recipe、自动处理作业报错、权衡全区域测点，并通过工程记忆持续自进化。",
-      "film.playHint": "播放 ZeroShot Agent 官方演示",
-      "vp.title": "同一片版图。<br /><em>四层真实物理证据。</em>",
-      "vp.desc":
-        "来自 VPEvolve 的真实 Calibre 实测密集版图。点击下方图层按钮，直接查看目标版图、OPC 掩模与 SRAF 辅助图形、光刻胶轮廓以及工艺窗口（PV Band）。",
-      "vp.r0": "初始基线 R0",
-      "vp.opt": "VPEvolve 收敛后",
-      "vp.gain": "较 Raw Actor 显著降低",
-      "vp.native": "真实商业光刻工具闭环验证",
-      "vp.link": "打开 VPEvolve 完整交互网站 ↗",
-      "em.title": "可编辑的工程记忆。<br /><em>编译式物理直觉。</em>",
-      "em.desc":
-        "将规则编辑与快速执行分离：把真实 Calibre 光刻试错经验编译进校准编码器，大幅削减 Prompt 依赖，在未见高密度版图上实现高命中率的候选筛选。",
-      "em.hf": "🤗 Hugging Face 开源权重 ↗",
-      "em.p1.t": "显式规则库（可审计、可随时撤销）",
-      "em.p1.d": "产线经验以显式记录存于权重之外，过时规则可原位失效。",
-      "em.p2.t": "在线快速纠错与安全清空",
-      "em.p2.d": "在线捕获最新边界失效，编译后自动清空缓存以防漂移。",
-      "em.p3.t": "校准直觉编码器 · -92% Prompt 消耗",
-      "em.p3.d": "输出带置信度校准的候选排序，支持产线内网私有化部署。",
-      "contact.title": "面向晶圆制造与掩模产线，<br /><em>预约联合评估。</em>",
-      "contact.desc":
-        "支持产线内网私有化部署，PDK、光刻模型与版图数据全程不出厂。欢迎 Foundry、Mask Shop 与计算光刻团队联系交流。",
+      "hero.title": "让计算光刻<br />自主运行。",
+      "hero.sub": "面向晶圆厂与掩模制造端。原生操作 Calibre，自动写 Recipe、修报错、做全区收敛。",
+      "hero.play": "观看完整演示",
+      "hero.explore": "体验实测交互 ↓",
+      "hm.1": "原生驱动 Calibre / SVRF",
+      "hm.2": "关键边 EPE 偏差收敛",
+      "hm.3": "最大 EPE 优于原生模型",
+      "hm.4": "未见高密度版图命中率",
+      "lab.title": "直接看真实版图，拖一拖就有对比。",
+      "lab.sub": "全部基于真实商业光刻工具实测。你可以拖动扫描线对比优化前后的热点轮廓，也可以切换查看同一区域的掩模、光刻胶与工艺窗口。",
+      "lab.boxTitle": "真实 Calibre 实测视窗 · 金属层",
+      "lab.tabWiper": "前后对比扫描",
+      "lab.tabLayers": "四层物理透视",
+      "lab.auto": "自动扫描",
+      "lab.before": "仅看初始 R0",
+      "lab.after": "仅看优化后",
+      "lab.tagLeft": "初始基线 R0",
+      "lab.tagRight": "ZeroShot 优化后",
+      "lab.f1.t": "自动排错重跑",
+      "lab.f1.d": "SVRF 报错自动定位并修复",
+      "lab.f2.t": "全区域协同",
+      "lab.f2.d": "兼顾相邻边，避免修一处坏一处",
+      "lab.f3.t": "100% 实测闭环",
+      "lab.f3.d": "不靠拍脑袋，每轮经商业工具验证",
+      "mem.title": "记住什么有效，也记住哪里会踩坑。",
+      "mem.sub": "把产线调参经验从提示词里拿出来：可随时增删改的外部规则库，加上编译后的轻量物理直觉，越跑越快、越用越准。",
+      "mem.boxTitle": "动态记忆闭环 · 点击切换阶段",
+      "mem.pause": "暂停轮播",
+      "mem.resume": "恢复轮播",
+      "mem.s1.t": "记录有效与失效改动",
+      "mem.s1.d": "规则独立存在，过时经验可原位撤销",
+      "mem.s2.t": "在线捕获边界异常",
+      "mem.s2.d": "实时拦截报错，编译后自动清空防漂移",
+      "mem.s3.t": "编译为轻量物理直觉",
+      "mem.s3.d": "减少 92% Prompt 消耗，直接排序候选方案",
+      "mem.hf": "开源模型权重 (Hugging Face) ↗",
+      "contact.title": "数据不出厂，产线私有化部署。",
+      "contact.sub": "欢迎晶圆厂、掩模厂及计算光刻团队联系我们，预约真实版图演示与联合评估。",
     },
     en: {
-      "nav.film": "Film",
-      "nav.layers": "Physical Layers",
-      "nav.enmem": "EnMem",
+      "nav.lab": "Interactive Lab",
+      "nav.mem": "Memory",
       "nav.contact": "Contact",
-      "hero.eyebrow": "ZEROSHOT CO., LTD · MANUFACTURING-FIRST",
-      "hero.title": "Better recipes.<br />Sharper silicon.<br /><em>Memory retained.</em>",
-      "hero.deck":
-        "ZeroShot Agent is built for wafer manufacturing and computational lithography—natively operating Calibre and SVRF, combining autonomous OPC evolution (VPEvolve) with compiled physical intuition (EnMem).",
-      "hero.ctaPlay": "Watch Film",
-      "hero.ctaLayers": "Inspect Physical Layers ↓",
-      "hero.meta": "Computational Lithography <span>/</span> Foundry &amp; Mask Synthesis <span>/</span> Shanghai",
-      "hero.stackNote": "Measured Calibre metal-layer physical strata",
-      "sig.1": "Native SVRF authoring, MRC verification & auto-recovery",
-      "sig.2": "Substantial target-edge error reduction with global trade-offs",
-      "sig.3": "Lower window-max EPE compared with Raw Actor",
-      "sig.4": "Unseen dense OOD Top-1 hit rate with EnMem",
-      "film.title": "You set the target.<br /><em>Agent drives the loop.</em>",
-      "film.desc":
-        "Watch ZeroShot Agent author SVRF recipes, recover from Calibre job failures, balance full-region gauges, and evolve its policy from engineering memory.",
-      "film.playHint": "Play ZeroShot Agent Official Film",
-      "vp.title": "One layout.<br /><em>Four layers of physical evidence.</em>",
-      "vp.desc":
-        "Measured dense metal geometry from VPEvolve. Switch layers below to inspect target layout, OPC mask with SRAF assist features, nominal resist contour, and PV Band.",
-      "vp.r0": "Baseline R0",
-      "vp.opt": "VPEvolve Endpoint",
-      "vp.gain": "Below Raw Actor",
-      "vp.native": "Verified in commercial lithography loop",
-      "vp.link": "Open VPEvolve Interactive Site ↗",
-      "em.title": "Editable memory.<br /><em>Compiled physical intuition.</em>",
-      "em.desc":
-        "Separating rule auditing from fast execution: real Calibre lithography experience compiled into a calibrated encoder for high-hit candidate ranking with minimal prompt overhead.",
-      "em.hf": "🤗 Hugging Face Weights ↗",
-      "em.p1.t": "Explicit Auditable Bank",
-      "em.p1.d": "Process records live outside weights so outdated rules deactivate cleanly in place.",
-      "em.p2.t": "Fast Online Correction & Safe Flush",
-      "em.p2.d": "Captures online boundary failures immediately and flushes cleanly upon recompilation.",
-      "em.p3.t": "Calibrated Encoder · -92% Prompt Overhead",
-      "em.p3.d": "Outputs calibrated candidate rankings with low latency; on-premise fab deployment ready.",
-      "contact.title": "Built for Fabs &amp; Mask Shops.<br /><em>Start an evaluation.</em>",
-      "contact.desc":
-        "On-premise deployment keeps PDKs, lithography models, and layouts strictly inside your fab.",
+      "hero.title": "Autonomous<br />Computational Lithography.",
+      "hero.sub": "Built for fabs and mask shops. Native Calibre control—writing recipes, fixing errors, and converging full-region EPE.",
+      "hero.play": "Watch Full Film",
+      "hero.explore": "Explore Interactive View ↓",
+      "hm.1": "Native Calibre / SVRF Control",
+      "hm.2": "Target-Edge EPE Reduction",
+      "hm.3": "Max EPE vs. Raw Model",
+      "hm.4": "Unseen Dense Top-1 Hit",
+      "lab.title": "Real silicon contours. Drag to compare.",
+      "lab.sub": "Every frame is measured directly in commercial lithography sign-off tools. Sweep across baseline vs. optimized contours or inspect individual physical layers.",
+      "lab.boxTitle": "Measured Calibre Viewport · Metal Layer",
+      "lab.tabWiper": "Before / After Sweep",
+      "lab.tabLayers": "Physical Layers",
+      "lab.auto": "Auto Sweep",
+      "lab.before": "Baseline R0",
+      "lab.after": "Optimized",
+      "lab.tagLeft": "Baseline R0",
+      "lab.tagRight": "ZeroShot Optimized",
+      "lab.f1.t": "Auto Error Recovery",
+      "lab.f1.d": "Diagnoses and patches SVRF failures automatically",
+      "lab.f2.t": "Full-Region Balance",
+      "lab.f2.d": "Catches neighboring regressions before committing",
+      "lab.f3.t": "100% Tool-Verified",
+      "lab.f3.d": "Every iteration is validated in commercial sign-off",
+      "mem.title": "Remembers what worked—and what broke.",
+      "mem.sub": "Keep process rules editable outside model weights, then compile verified runs into lightweight physical intuition.",
+      "mem.boxTitle": "Live Memory Cycle · Select a Stage",
+      "mem.pause": "Pause Cycle",
+      "mem.resume": "Resume Cycle",
+      "mem.s1.t": "Log Wins & Regressions",
+      "mem.s1.d": "Editable external records; retire stale rules cleanly",
+      "mem.s2.t": "Catch Edge Failures Online",
+      "mem.s2.d": "Intercepts boundary issues and flushes after compile",
+      "mem.s3.t": "Compile Physical Intuition",
+      "mem.s3.d": "Cuts prompt overhead by 92% with calibrated ranking",
+      "mem.hf": "Open Weights (Hugging Face) ↗",
+      "contact.title": "On-premise ready. Data never leaves the fab.",
+      "contact.sub": "Reach out to schedule a live walkthrough on real layouts with our engineering team.",
     },
   };
 
-  const layers = {
-    target: {
-      src: "./assets/litho/metal1-11-core-target.png",
-      zh: "真实密集金属层核心区 · 目标硅片版图几何（Target Geometry）",
-      en: "Measured dense metal core · Target Silicon Layout Geometry",
-    },
-    mask: {
-      src: "./assets/litho/metal1-11-core-mask_view.png",
-      zh: "真实密集金属层核心区 · 修正后 OPC 掩模图形与 SRAF 辅助特征",
-      en: "Measured dense metal core · Corrected OPC Mask & SRAF Assist Features",
-    },
-    resist: {
-      src: "./assets/litho/metal1-11-core-resist_view.png",
-      zh: "真实密集金属层核心区 · 标称光刻胶成像轮廓（Nominal Resist Contour）",
-      en: "Measured dense metal core · Simulated Nominal Resist Contour",
-    },
-    pvb: {
-      src: "./assets/litho/metal1-11-core-pvb_view.png",
-      zh: "真实密集金属层核心区 · 工艺变化带（Process Variation Band）",
-      en: "Measured dense metal core · Process Variation Band (PVB)",
-    },
+  const memStages = {
+    zh: [
+      {
+        tag: "STAGE 01 · EXPLICIT MEMORY",
+        metric: "Rules Editable · 100%",
+        heading: "规则放进外部记录库，随时可查可改",
+        body: "不用把易变的工艺约束死写进大模型权重里。哪条参数改动有效、在哪类版图失效，全部结构化留档，过时规则一键失效。",
+      },
+      {
+        tag: "STAGE 02 · FAST CHANNEL",
+        metric: "Zero Drift · Auto Flush",
+        heading: "在线拦截报错，编译后自动清空",
+        body: "产线遇到新图形或规则异常时立即在线记录并避坑；待新一轮直觉模型编译完成后自动清空临时缓存，避免误伤正常区域。",
+      },
+      {
+        tag: "STAGE 03 · COMPILED INTUITION",
+        metric: "Top-1 Hit · 82.4%",
+        heading: "编译成轻量物理直觉，少掉 92% Prompt 开销",
+        body: "不用每次翻几万字历史日志。轻量编码器直接对候选方案做校准打分，在未见高密度版图上把 Top-1 命中率从 44.4% 提到 82.4%。",
+      },
+    ],
+    en: [
+      {
+        tag: "STAGE 01 · EXPLICIT MEMORY",
+        metric: "Rules Editable · 100%",
+        heading: "Process rules stay editable outside weights",
+        body: "Mutable fab rules never get baked into opaque weights. Every verified win and failure mode is stored cleanly and can be retired in place.",
+      },
+      {
+        tag: "STAGE 02 · FAST CHANNEL",
+        metric: "Zero Drift · Auto Flush",
+        heading: "Online guardrails that flush cleanly",
+        body: "Captures new boundary failures immediately during live runs, then flushes cleanly once compiled so temporary patches never spill over.",
+      },
+      {
+        tag: "STAGE 03 · COMPILED INTUITION",
+        metric: "Top-1 Hit · 82.4%",
+        heading: "Lightweight physical intuition, -92% prompt tokens",
+        body: "No sprawling logs stuffed into prompts. A calibrated encoder ranks candidate edits directly—lifting unseen dense Top-1 hit rate from 44.4% to 82.4%.",
+      },
+    ],
   };
 
-  let currentLang = localStorage.getItem("zeroshot_lang") === "en" ? "en" : "zh";
-  let currentLayer = "mask";
+  const layerMap = {
+    mask: { src: "./assets/litho/metal1-11-core-mask_view.png", label: "OPC Mask + SRAF Assist" },
+    target: { src: "./assets/litho/metal1-11-core-target.png", label: "Target Silicon Geometry" },
+    resist: { src: "./assets/litho/metal1-11-core-resist_view.png", label: "Nominal Resist Contour" },
+    pvb: { src: "./assets/litho/metal1-11-core-pvb_view.png", label: "Process Variation Band" },
+  };
 
+  let lang = localStorage.getItem("zeroshot_lang") === "en" ? "en" : "zh";
+  let memIndex = 0;
+  let memAuto = true;
+  let memTimer = null;
+
+  // Language switch
   const langBtns = document.querySelectorAll("[data-lang-btn]");
-  const layerBtns = document.querySelectorAll("[data-layer-btn]");
-  const microImg = document.getElementById("microscope-img");
-  const microCaption = document.getElementById("microscope-caption");
-
-  function selectLayer(key) {
-    currentLayer = key;
-    const item = layers[key];
-    if (!item) return;
-    layerBtns.forEach((b) => b.classList.toggle("active", b.dataset.layerBtn === key));
-    if (microImg) microImg.src = item.src;
-    if (microCaption) microCaption.textContent = item[currentLang];
-  }
-
-  function applyLanguage(lang) {
-    currentLang = lang;
+  function applyLang(next) {
+    lang = next;
     localStorage.setItem("zeroshot_lang", lang);
     document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     const dict = i18n[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict && dict[key]) el.innerHTML = dict[key];
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.innerHTML = dict[k];
     });
     langBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.langBtn === lang));
-    selectLayer(currentLayer);
+    renderMemStage(memIndex);
+    updateAutoBtnText();
   }
+  langBtns.forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.langBtn)));
 
-  langBtns.forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.langBtn)));
-  layerBtns.forEach((b) => b.addEventListener("click", () => selectLayer(b.dataset.layerBtn)));
-
+  // Mobile nav
   const navToggle = document.querySelector("[data-nav-toggle]");
   const mainNav = document.querySelector("[data-nav]");
   if (navToggle && mainNav) {
@@ -151,23 +168,155 @@
     mainNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mainNav.classList.remove("is-open")));
   }
 
-  const video = document.getElementById("hero-video");
-  const overlay = document.querySelector("[data-video-overlay]");
-  const playHeroBtn = document.querySelector("[data-play-hero]");
+  // Fullscreen Film Modal
+  const modal = document.getElementById("film-modal");
+  const modalVideo = document.getElementById("modal-video");
+  const ambientVideo = document.getElementById("ambient-video");
 
-  function playFilm() {
-    if (!video) return;
-    video.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (overlay) overlay.classList.add("is-hidden");
-    video.play().catch(() => {});
+  function openFilm() {
+    if (!modal || !modalVideo) return;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (ambientVideo) ambientVideo.pause();
+    modalVideo.currentTime = 0;
+    modalVideo.play().catch(() => {});
   }
 
-  if (overlay && video) {
-    overlay.addEventListener("click", playFilm);
-    video.addEventListener("play", () => overlay.classList.add("is-hidden"));
-    video.addEventListener("ended", () => overlay.classList.remove("is-hidden"));
+  function closeFilm() {
+    if (!modal || !modalVideo) return;
+    modalVideo.pause();
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (ambientVideo) ambientVideo.play().catch(() => {});
   }
-  if (playHeroBtn) playHeroBtn.addEventListener("click", playFilm);
 
-  applyLanguage(currentLang);
+  document.querySelectorAll("[data-open-film]").forEach((el) => el.addEventListener("click", openFilm));
+  document.querySelectorAll("[data-close-film]").forEach((el) => el.addEventListener("click", closeFilm));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.hidden) closeFilm();
+  });
+
+  // View Mode Switch (Wiper vs Layers)
+  const modeBtns = document.querySelectorAll("[data-view-mode]");
+  const panes = document.querySelectorAll("[data-pane]");
+  modeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.viewMode;
+      modeBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.viewMode === target));
+      panes.forEach((p) => p.classList.toggle("is-active", p.dataset.pane === target));
+    });
+  });
+
+  // Dynamic Split-Blade Wiper with Smooth Auto-Sweep
+  const wiperRange = document.getElementById("wiper-range");
+  const wiperBefore = document.getElementById("wiper-before");
+  const wiperBlade = document.getElementById("wiper-blade");
+  const wiperReadout = document.getElementById("wiper-readout");
+  const sweepBtns = document.querySelectorAll("[data-sweep-btn]");
+
+  let autoSweep = true;
+  let sweepT = 0;
+
+  function setWiper(pct) {
+    const val = Math.max(0, Math.min(100, pct));
+    if (wiperBefore) wiperBefore.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    if (wiperBlade) wiperBlade.style.left = `${val}%`;
+    if (wiperRange) wiperRange.value = String(Math.round(val));
+    if (wiperReadout) wiperReadout.textContent = `R0 ◀ ${Math.round(val)}% ▶ Optimized`;
+  }
+
+  function tickSweep() {
+    if (autoSweep) {
+      sweepT += 0.014;
+      const pct = 50 + Math.sin(sweepT) * 38;
+      setWiper(pct);
+    }
+    requestAnimationFrame(tickSweep);
+  }
+  requestAnimationFrame(tickSweep);
+
+  if (wiperRange) {
+    wiperRange.addEventListener("input", () => {
+      autoSweep = false;
+      sweepBtns.forEach((b) => b.classList.remove("is-active"));
+      setWiper(Number(wiperRange.value));
+    });
+  }
+
+  sweepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.sweepBtn;
+      sweepBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (mode === "auto") {
+        autoSweep = true;
+      } else {
+        autoSweep = false;
+        setWiper(Number(mode));
+      }
+    });
+  });
+
+  // 4-Layer Switcher
+  const layerBtns = document.querySelectorAll("[data-layer]");
+  const layerImg = document.getElementById("layer-img");
+  const layerReadout = document.getElementById("layer-readout");
+  layerBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = layerMap[btn.dataset.layer];
+      if (!item) return;
+      layerBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (layerImg) layerImg.src = item.src;
+      if (layerReadout) layerReadout.textContent = item.label;
+    });
+  });
+
+  // Interactive Memory Stage (Auto-Cycling)
+  const memStepBtns = document.querySelectorAll("[data-mem-step]");
+  const memTag = document.getElementById("mem-tag");
+  const memMetric = document.getElementById("mem-metric");
+  const memHeading = document.getElementById("mem-heading");
+  const memBody = document.getElementById("mem-body");
+  const memAutoBtn = document.getElementById("mem-autoplay");
+
+  function renderMemStage(idx) {
+    memIndex = idx;
+    const item = memStages[lang][idx];
+    if (!item) return;
+    memStepBtns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+    if (memTag) memTag.textContent = item.tag;
+    if (memMetric) memMetric.textContent = item.metric;
+    if (memHeading) memHeading.textContent = item.heading;
+    if (memBody) memBody.textContent = item.body;
+  }
+
+  function updateAutoBtnText() {
+    if (!memAutoBtn) return;
+    memAutoBtn.textContent = memAuto ? i18n[lang]["mem.pause"] : i18n[lang]["mem.resume"];
+    memAutoBtn.classList.toggle("is-active", memAuto);
+  }
+
+  function startMemCycle() {
+    clearInterval(memTimer);
+    memTimer = setInterval(() => {
+      if (memAuto) renderMemStage((memIndex + 1) % 3);
+    }, 3800);
+  }
+
+  memStepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      memAuto = false;
+      updateAutoBtnText();
+      renderMemStage(Number(btn.dataset.memStep));
+    });
+  });
+
+  if (memAutoBtn) {
+    memAutoBtn.addEventListener("click", () => {
+      memAuto = !memAuto;
+      updateAutoBtnText();
+    });
+  }
+
+  applyLang(lang);
+  startMemCycle();
 })();
