@@ -1,356 +1,333 @@
-const header = document.querySelector("[data-header]");
-const nav = document.querySelector("[data-nav]");
-const navToggle = document.querySelector("[data-nav-toggle]");
-const langButtons = document.querySelectorAll("[data-lang-switch]");
+(() => {
+  const i18n = {
+    zh: {
+      "nav.film": "产品视频",
+      "nav.mfg": "制造端专注",
+      "nav.cap": "核心能力",
+      "nav.loop": "自主闭环",
+      "nav.evo": "工程记忆",
+      "nav.contact": "预约交流",
+      "hero.eyebrow": "专注晶圆制造端 · COMPUTATIONAL LITHOGRAPHY",
+      "hero.title": "面向制造端计算光刻的<br />自主智能体",
+      "hero.subtitle":
+        "ZeroShot Agent 深入晶圆制造与掩模合成核心环节——基于 SVRF 专项后训练模型，原生驱动 Calibre 完成 OPC Recipe 编写、MRC 掩模规则检查、异常自愈与全区域 EPE 协同收敛。",
+      "hero.ctaPlay": "观看完整演示视频 (01:14)",
+      "hero.ctaLoop": "查看制造端闭环",
+      "video.chromeSub": "Agentic AI for Computational Lithography",
+      "video.playHint": "点击播放 ZeroShot Agent 官方演示",
+      "stat.svrf": "SVRF 专项后训练智能体模型",
+      "stat.calibre": "原生调度 OPC / SRAF / MRC / OPCV",
+      "stat.points": "全区域固定测点全局监控",
+      "stat.epe": "实测关键边 |EPE| 偏差减半以上",
+      "mfg.eyebrow": "WHY MANUFACTURING-SIDE",
+      "mfg.title": "深耕晶圆制造端，直面真实物理光刻边界",
+      "mfg.desc":
+        "不同于芯片前端设计工具，制造端计算光刻直接决定晶圆上的真实成像精度与良率窗口。从目标版图到可制造掩模图形，每一步都受光学衍射、刻蚀效应与掩模制造规则（MRC）的严格制约。",
+      "mfg.c1.title": "目标版图 ≠ 掩模图形",
+      "mfg.c1.desc":
+        "在先进工艺节点下，为补偿光学邻近效应，掩模上的图形与目标硅片轮廓截然不同。ZeroShot Agent 理解光刻成像机理，在严格遵守 MRC 规则前提下自主调整分段、拐角补偿与 SRAF 辅助图形。",
+      "mfg.c2.title": "为量产工艺窗口与良率而生",
+      "mfg.c2.desc":
+        "面向 Foundry、Mask Shop 与 OPC 工艺团队的真实产线环境，围绕 EPE 边沿放置误差、PV Band 工艺窗口与全芯片热点收敛持续迭代，而非停留在单点仿真演示。",
+      "mfg.p1.t": "无缝融入现有产线流程",
+      "mfg.p1.d": "直接读写标准 SVRF / OPC Recipe 与光学模型配置，不改变工厂既有的签核工具链与验证基准。",
+      "mfg.p2.t": "数据与工艺模型不出厂",
+      "mfg.p2.d": "面向制造端高保密要求设计，支持本地化 / 产线内网私有部署，全面保护 PDK、光刻模型与 Recipe 资产。",
+      "mfg.p3.t": "你定目标，Agent 跑通迭代",
+      "mfg.p3.d": "工程师专注定义工艺指标与边界约束，把耗时数周的 Recipe 调参、报错排查与多轮回归交给 ZeroShot Agent 自主推进。",
+      "cap.eyebrow": "CORE CAPABILITIES",
+      "cap.title": "ZeroShot Agent 四大核心能力",
+      "cap.desc":
+        "围绕制造端 OPC 工程师的真实日常，把大模型推理能力沉淀为可执行、可验证、可进化的计算光刻工程闭环。",
+      "cap.c1.t": "SVRF 专项后训练模型",
+      "cap.c1.d":
+        "针对 SVRF 语法、DenseOPC 选项与光刻验证规则进行专项后训练，精准掌控 <code>jog_freeze</code>、<code>max_opc_move</code>、<code>max_iter_movement</code>、<code>SRAF</code> 与 <code>OPCV</code> 配置，既能独立编写也能持续迭代复杂 Recipe。",
+      "cap.c2.t": "原生操作 Calibre 作业闭环",
+      "cap.c2.d":
+        "原生调用 Calibre 执行光刻成像预测、OPC 修正与 MRC 掩模规则检查。遇到作业失败（如 <code>LTH10</code> 配置或脚本报错）时自动解析日志、定位缺陷、改好脚本并重新运行直至 <code>Run complete</code>。",
+      "cap.c3.t": "全区域 EPE 协同权衡",
+      "cap.c3.d":
+        "实测可将目标边 <code>|EPE|</code> 从 <strong>18.05 nm</strong> 降至 <strong>7.74 nm</strong>（偏差缩小超一半）；同时自动扫描周边 <strong>441,622</strong> 个固定测点，识别相邻边副作用（如 B 边由 10.47 nm 升至 14.90 nm），主动发起成对边协同优化。",
+      "cap.c4.t": "记住结果，持续更新策略",
+      "cap.c4.d":
+        "每一次 Recipe 改动与 Calibre 实测结果都会沉淀为结构化工程记忆——记住哪些参数改动有效、又在哪些图形区域失效，让下一轮、下一层的第一步策略更精准。",
+      "loop.eyebrow": "AUTONOMOUS MANUFACTURING LOOP",
+      "loop.title": "从「作业失败」到「全局收敛」的自主工程闭环",
+      "loop.desc": "点击下方任意阶段，查看 ZeroShot Agent 在制造端 OPC 迭代中的真实执行逻辑与关键指标。",
+      "loop.s1.t": "编写 OPC Recipe",
+      "loop.s1.s": "SVRF 规则与参数初始化",
+      "loop.s2.t": "原生运行与异常自愈",
+      "loop.s2.s": "Calibre / MRC / LTH10 自动修复",
+      "loop.s3.t": "441,622 测点全区诊断",
+      "loop.s3.s": "捕捉局部改善与相邻边副作用",
+      "loop.s4.t": "成对协同与策略进化",
+      "loop.s4.s": "工程记忆驱动下一轮更优起步",
+      "evo.eyebrow": "MEMORY & SELF-EVOLUTION",
+      "evo.title": "越用越懂你们产线的工艺直觉",
+      "evo.desc":
+        "在晶圆厂，资深 OPC 工程师最宝贵的资产是跨批次、跨工艺层积累的调参经验。ZeroShot Agent 将每一次成功收敛与局部回退都写入「工程记忆」，并在后续任务中实现自进化。",
+      "evo.p1.t": "Engineering Memory · 工程记忆",
+      "evo.p1.d": "精确记录「哪一条 SVRF 改动让关键边 EPE 下降、又在哪些对称边引发了偏差反弹」，形成可追溯的工艺知识库。",
+      "evo.p2.t": "Self-Evolution · 策略自进化",
+      "evo.p2.d": "沉淀下来的经验会直接改变 Agent 面对新任务时的第一步策略，持续缩短新工艺节点与新掩模层的收敛周期。",
+      "contact.eyebrow": "WORK WITH ZEROSHOT AI",
+      "contact.title": "你定目标，ZeroShot Agent 自主迭代。",
+      "contact.desc":
+        "欢迎晶圆代工厂（Foundry）、掩模厂（Mask Shop）与计算光刻 / OPC 工程团队联系我们，预约基于真实版图与 Calibre 流程的技术演示与联合评估。",
+      "contact.emailBtn": "发送邮件预约演示",
+      "contact.note": "Shanghai, China · On-Premise Fab Deployment Ready",
+      "footer.sub": "Agentic AI for Computational Lithography",
+    },
+    en: {
+      "nav.film": "Film",
+      "nav.mfg": "Manufacturing",
+      "nav.cap": "Capabilities",
+      "nav.loop": "Closed-Loop",
+      "nav.evo": "Self-Evolution",
+      "nav.contact": "Contact Us",
+      "hero.eyebrow": "MANUFACTURING-FIRST · COMPUTATIONAL LITHOGRAPHY",
+      "hero.title": "Agentic AI for<br />Computational Lithography",
+      "hero.subtitle":
+        "Purpose-built for wafer manufacturing and mask synthesis. Powered by our SVRF-specialized agentic model, ZeroShot Agent natively operates Calibre to author OPC recipes, verify MRC rules, recover from failed runs, and converge EPE across full regions.",
+      "hero.ctaPlay": "Watch the Film (01:14)",
+      "hero.ctaLoop": "Explore the Loop",
+      "video.chromeSub": "Agentic AI for Computational Lithography",
+      "video.playHint": "Play the ZeroShot Agent Official Film",
+      "stat.svrf": "SVRF Post-Trained Agentic Model",
+      "stat.calibre": "Native OPC / SRAF / MRC / OPCV Execution",
+      "stat.points": "Fixed Measurement Points Tracked",
+      "stat.epe": "Measured Edge |EPE| Cut by Over Half",
+      "mfg.eyebrow": "WHY MANUFACTURING-SIDE",
+      "mfg.title": "Built for Wafer Manufacturing and Real Optical Physics",
+      "mfg.desc":
+        "Unlike front-end chip design tools, computational lithography sits directly at the physical boundary of wafer imaging and yield. Every step from target layout to manufacturable mask is governed by diffraction, etch effects, and strict MRC constraints.",
+      "mfg.c1.title": "Target Silicon ≠ Mask Geometry",
+      "mfg.c1.desc":
+        "At advanced nodes, mask polygons differ dramatically from target wafer contours. ZeroShot Agent reasons over lithography physics to tune fragmentation, corner correction, and SRAF placement while respecting MRC rules.",
+      "mfg.c2.title": "Engineered for Process Window & Yield",
+      "mfg.c2.desc":
+        "Designed for Foundry, Mask Shop, and OPC teams running production flows—optimizing Edge Placement Error (EPE), PV Band, and full-region hotspot convergence rather than isolated toy demos.",
+      "mfg.p1.t": "Drop-In Fab Workflow Fit",
+      "mfg.p1.d": "Reads and writes standard SVRF / OPC recipes and optical model setups without replacing your sign-off toolchain.",
+      "mfg.p2.t": "On-Premise & Air-Gapped Ready",
+      "mfg.p2.d": "Built for manufacturing security: deploy inside your fab network so PDKs, lithography models, and recipes never leave the site.",
+      "mfg.p3.t": "You Set the Target. Agent Drives the Loop.",
+      "mfg.p3.d": "Engineers define process objectives and constraints while ZeroShot Agent autonomously handles recipe tuning, error recovery, and regression cycles.",
+      "cap.eyebrow": "CORE CAPABILITIES",
+      "cap.title": "Four Pillars of ZeroShot Agent",
+      "cap.desc":
+        "Turning agentic reasoning into an executable, verifiable, and self-improving computational lithography engineering loop.",
+      "cap.c1.t": "SVRF-Specialized Model",
+      "cap.c1.d":
+        "Post-trained specifically on SVRF syntax, DenseOPC options, and lithography verification decks—precisely tuning <code>jog_freeze</code>, <code>max_opc_move</code>, <code>max_iter_movement</code>, <code>SRAF</code>, and <code>OPCV</code> setups.",
+      "cap.c2.t": "Native Calibre Closed-Loop",
+      "cap.c2.d":
+        "Natively invokes Calibre for wafer image simulation, OPC correction, and MRC rule checking. When a run fails (e.g., <code>LTH10</code>), the agent diagnoses the log, patches the script, and re-runs until <code>Run complete</code>.",
+      "cap.c3.t": "Full-Region EPE Trade-Offs",
+      "cap.c3.d":
+        "Cuts target edge <code>|EPE|</code> from <strong>18.05 nm</strong> to <strong>7.74 nm</strong> (&gt;50% reduction) while auditing <strong>441,622</strong> fixed measurement points to catch regressions on neighboring edges (e.g., Edge B shifting 10.47 → 14.90 nm) and co-optimizing paired edges.",
+      "cap.c4.t": "Remember Results. Update Strategy.",
+      "cap.c4.d":
+        "Every recipe edit and Calibre verification run feeds structured engineering memory—capturing what worked and where regressions occurred to sharpen future iterations.",
+      "loop.eyebrow": "AUTONOMOUS MANUFACTURING LOOP",
+      "loop.title": "From Run Failed to Global Convergence",
+      "loop.desc": "Select any stage below to inspect how ZeroShot Agent executes inside a production OPC iteration cycle.",
+      "loop.s1.t": "Author OPC Recipe",
+      "loop.s1.s": "SVRF rules & option synthesis",
+      "loop.s2.t": "Native Run & Auto-Recovery",
+      "loop.s2.s": "Calibre / MRC / LTH10 self-healing",
+      "loop.s3.t": "441,622-Point Diagnosis",
+      "loop.s3.s": "Catch local wins & side-effects",
+      "loop.s4.t": "Co-Optimization & Evolution",
+      "loop.s4.s": "Memory improves the next first move",
+      "evo.eyebrow": "MEMORY & SELF-EVOLUTION",
+      "evo.title": "Compounding Fab Intuition Over Every Run",
+      "evo.desc":
+        "In a wafer fab, senior OPC engineers build intuition across layers and tape-outs. ZeroShot Agent captures every verified improvement and failure mode into Engineering Memory—continuously evolving its optimization policy.",
+      "evo.p1.t": "Engineering Memory",
+      "evo.p1.d": "Retains exact cause-and-effect pairs between SVRF changes, EPE convergence, and symmetric edge regressions.",
+      "evo.p2.t": "Self-Evolution",
+      "evo.p2.d": "Accumulated experience directly upgrades the agent's very first move on new metal layers and process nodes.",
+      "contact.eyebrow": "WORK WITH ZEROSHOT AI",
+      "contact.title": "You Set the Target. ZeroShot Agent Iterates.",
+      "contact.desc":
+        "Partner with ZeroShot AI to evaluate autonomous OPC recipe iteration on your real layouts and Calibre workflows. Built for Foundry, Mask Shop, and Computational Lithography teams.",
+      "contact.emailBtn": "Request a Technical Demo",
+      "contact.note": "Shanghai, China · On-Premise Fab Deployment Ready",
+      "footer.sub": "Agentic AI for Computational Lithography",
+    },
+  };
 
-const syncHeader = () => {
-  header.classList.toggle("is-scrolled", window.scrollY > 18);
-};
+  const loopData = {
+    zh: [
+      {
+        img: "./assets/still-svrf-expert.jpg",
+        badge: "STAGE 01 · SVRF RECIPE",
+        title: "针对工艺层编写与调优 SVRF OPC Recipe",
+        desc: "基于 SVRF 专项后训练能力，直接理解金属层目标图形、SRAF 辅助图形与工艺窗口条件，输出结构规范、可直接交付 Calibre 执行的 OPC 规则脚本。",
+        code: `denseopc_options METAL_OPTS {\n  jog_freeze        0.010\n  jog_ignore_metric 0.007\n  max_opc_move      0.05\n  max_iter_movement 0.007\n}`,
+      },
+      {
+        img: "./assets/still-calibre.jpg",
+        badge: "STAGE 02 · CALIBRE NATIVE",
+        title: "原生驱动 Calibre，遇错自动排查修复",
+        desc: "自动提交 Calibre OPC / SRAF / MRC / OPCV 作业；当遇到 LTH10 或规则脚本异常导致 Run failed 时，自动解析错误日志、修正脚本并重新运行直至 Run complete。",
+        code: `[calibre] Run failed  (LTH10: modelpath / setup mismatch)\n[agent]   Diagnosed root cause -> patched NMOPC_SETUP\n[calibre] Re-running OPC + MRC + OPCV...\n[calibre] Run complete ✓`,
+      },
+      {
+        img: "./assets/still-441k.jpg",
+        badge: "STAGE 03 · 441,622 POINTS",
+        title: "全区域测点扫描，避免「修一处坏一处」",
+        desc: "单看 A 边，|EPE| 已从 18.05 nm 降至 7.74 nm；但 ZeroShot Agent 会同步复核 441,622 个固定测点，及时发现 B 边偏差从 10.47 nm 扩大至 14.90 nm。",
+        code: `Region audit: 441,622 fixed measurement points\n  Edge A |EPE|: 18.05 nm ->  7.74 nm  (-57.1%)\n  Edge B |EPE|: 10.47 nm -> 14.90 nm  (regression flagged)\n  Action: Pair Edge B & Edge C for next co-optimization`,
+      },
+      {
+        img: "./assets/still-self-evolution-dark.jpg",
+        badge: "STAGE 04 · MEMORY & EVOLUTION",
+        title: "写入工程记忆，进化下一轮第一步策略",
+        desc: "ZeroShot Agent 记录本轮改动在各图形拓扑下的真实表现——哪些改动有效、又在哪里失效，并将这份经验沉淀为策略先验，持续提升后续迭代效率。",
+        code: `[memory] Logged rule delta + contour response (M1_OPC)\n[policy] Updated paired-edge fragmentation prior\n[status] Next run starts from evolved baseline`,
+      },
+    ],
+    en: [
+      {
+        img: "./assets/still-svrf-expert.jpg",
+        badge: "STAGE 01 · SVRF RECIPE",
+        title: "Author & Tune Production SVRF OPC Recipes",
+        desc: "Post-trained specifically on SVRF decks, ZeroShot Agent understands target layers, SRAF rules, and process window conditions—generating executable Calibre OPC recipes directly.",
+        code: `denseopc_options METAL_OPTS {\n  jog_freeze        0.010\n  jog_ignore_metric 0.007\n  max_opc_move      0.05\n  max_iter_movement 0.007\n}`,
+      },
+      {
+        img: "./assets/still-calibre.jpg",
+        badge: "STAGE 02 · CALIBRE NATIVE",
+        title: "Native Calibre Execution & Auto-Recovery",
+        desc: "Runs Calibre OPC, SRAF, MRC, and OPCV natively. On job failures such as LTH10, the agent reads logs, repairs the SVRF deck, and relaunches automatically until Run complete.",
+        code: `[calibre] Run failed  (LTH10: modelpath / setup mismatch)\n[agent]   Diagnosed root cause -> patched NMOPC_SETUP\n[calibre] Re-running OPC + MRC + OPCV...\n[calibre] Run complete ✓`,
+      },
+      {
+        img: "./assets/still-441k.jpg",
+        badge: "STAGE 03 · 441,622 POINTS",
+        title: "Full-Region Audit Across 441,622 Points",
+        desc: "Edge A |EPE| drops from 18.05 nm to 7.74 nm, while the agent simultaneously audits 441,622 fixed points—catching Edge B degrading from 10.47 nm to 14.90 nm and scheduling paired co-optimization.",
+        code: `Region audit: 441,622 fixed measurement points\n  Edge A |EPE|: 18.05 nm ->  7.74 nm  (-57.1%)\n  Edge B |EPE|: 10.47 nm -> 14.90 nm  (regression flagged)\n  Action: Pair Edge B & Edge C for next co-optimization`,
+      },
+      {
+        img: "./assets/still-self-evolution-dark.jpg",
+        badge: "STAGE 04 · MEMORY & EVOLUTION",
+        title: "Engineering Memory & Policy Self-Evolution",
+        desc: "Every verified win and localized regression is committed to Engineering Memory, upgrading the agent's initial move on subsequent layers and process nodes.",
+        code: `[memory] Logged rule delta + contour response (M1_OPC)\n[policy] Updated paired-edge fragmentation prior\n[status] Next run starts from evolved baseline`,
+      },
+    ],
+  };
 
-syncHeader();
-window.addEventListener("scroll", syncHeader, { passive: true });
+  let currentLang = localStorage.getItem("zeroshot_lang") === "en" ? "en" : "zh";
+  let currentStep = 0;
 
-navToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("is-open");
-  navToggle.setAttribute("aria-label", isOpen ? "关闭导航" : "打开导航");
-});
+  const langBtns = document.querySelectorAll("[data-lang-btn]");
+  const stepBtns = document.querySelectorAll("[data-loop-step]");
+  const loopImg = document.querySelector("[data-loop-img]");
+  const loopBadge = document.querySelector("[data-loop-badge]");
+  const loopTitle = document.querySelector("[data-loop-title]");
+  const loopDesc = document.querySelector("[data-loop-desc]");
+  const loopCode = document.querySelector("[data-loop-code]");
 
-nav.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) {
-    nav.classList.remove("is-open");
-    navToggle.setAttribute("aria-label", "打开导航");
+  function renderLoopStep(idx) {
+    currentStep = idx;
+    const item = loopData[currentLang][idx];
+    if (!item) return;
+    stepBtns.forEach((btn, i) => {
+      const active = i === idx;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    if (loopImg) loopImg.src = item.img;
+    if (loopBadge) loopBadge.textContent = item.badge;
+    if (loopTitle) loopTitle.textContent = item.title;
+    if (loopDesc) loopDesc.textContent = item.desc;
+    if (loopCode) loopCode.textContent = item.code;
   }
-});
 
-const commonCopy = {
-  zh: {
-    nav: ["主页", "平台", "产品", "场景", "方法"],
-    demo: "预约演示",
-    footerPages: [
-      "主页",
-      "AI for EDA",
-      "LogicPilot",
-      "设计场景",
-      "方法体系",
-      "AnalogMind",
-      "Signoff Lens",
-      "PPA Copilot",
-      "验证回归",
-    ],
-    footerAbout:
-      "LuxEDA 专注于 AI for EDA，以大模型、知识工程和设计自动化技术为核心， 为芯片研发团队提供约束理解、PPA 优化、验证分析和签核辅助能力， 帮助复杂芯片设计流程更快收敛、更可解释、更易协同。",
-    contact: [
-      "上海总部：上海市浦东新区张江高科技园区",
-      "研发中心：北京 · 深圳 · Santa Clara, CA",
-      "商务合作：bd@luxeda.example",
-      "加入 LuxEDA：hr@luxeda.example",
-    ],
-    copyright: "Copyright © 2026 LuxEDA Inc. All rights reserved.",
-  },
-  en: {
-    nav: ["Home", "Platform", "Products", "Scenarios", "Method"],
-    demo: "Book a Demo",
-    footerPages: [
-      "Home",
-      "AI for EDA",
-      "LogicPilot",
-      "Design Scenarios",
-      "Method",
-      "AnalogMind",
-      "Signoff Lens",
-      "PPA Copilot",
-      "Regression Analysis",
-    ],
-    footerAbout:
-      "LuxEDA focuses on AI for EDA, combining large models, knowledge engineering, and design automation to help chip teams improve constraint understanding, PPA optimization, verification analysis, and signoff review.",
-    contact: [
-      "Shanghai HQ: Zhangjiang Hi-Tech Park, Pudong, Shanghai",
-      "R&D Centers: Beijing · Shenzhen · Santa Clara, CA",
-      "Business: bd@luxeda.example",
-      "Careers: hr@luxeda.example",
-    ],
-    copyright: "Copyright © 2026 LuxEDA Inc. All rights reserved.",
-  },
-};
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem("zeroshot_lang", lang);
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    const dict = i18n[lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict && dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+    langBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-lang-btn") === lang);
+    });
+    renderLoopStep(currentStep);
+  }
 
-const pageCopy = {
-  "/": {
-    zh: {
-      title: "LuxEDA | AI for EDA",
-      hero: [
-        "AI FOR EDA",
-        "让芯片设计流程进入智能协同的新阶段。",
-        "LuxEDA 将大模型推理、约束理解、版图优化和验证闭环融入 EDA 工作流， 为数字芯片、模拟电路和先进封装团队提供更快、更稳、更可解释的设计效率。",
-      ],
-      heroButtons: ["探索平台", "查看平台"],
-      figcaption: ["AI Constraint Engine", "Design Space Intelligence"],
-      metrics: [
-        ["8.7x", "PPA 探索效率提升"],
-        ["37%", "时序收敛迭代减少"],
-        ["99.95%", "流程可追溯执行"],
-        ["40%", "人工约束检查减少"],
-      ],
-      platformTitle: ["PLATFORM", "从规格理解到签核验证，一套 AI 原生的 EDA 协同平台。"],
-      platformCards: [
-        ["Spec-to-Constraint", "从设计规格、接口协议和历史项目中提取约束建议，降低早期遗漏带来的返工风险。"],
-        ["PPA Copilot", "围绕性能、功耗和面积目标生成可解释的优化路径，让设计空间探索更有方向。"],
-        ["Verification Loop", "自动归因仿真失败、覆盖率缺口和回归波动，把验证问题快速转化为下一步行动。"],
-      ],
-      productsTitle: ["PRODUCTS", "为芯片研发团队准备的三类智能工作台。"],
-      productCards: [
-        ["DIGITAL DESIGN", "LogicPilot", "面向 RTL、约束、综合和时序分析的 AI 助手，保留每一次建议的依据。", "了解详情"],
-        ["ANALOG DESIGN", "AnalogMind", "辅助拓扑搜索、参数扫描和版图约束管理，让模拟设计经验可复用、可沉淀。", "预约试用"],
-        ["SIGNOFF & QA", "Signoff Lens", "聚合 DRC、LVS、STA 和回归数据，提前暴露风险并生成审查摘要。", "查看方案"],
-      ],
-      solutionsTitle: ["SCENARIOS", "把 AI 放进工程师熟悉的 EDA 节奏，而不是另起一套流程。"],
-      solutions: [
-        "RTL 与约束协同审查，自动发现规格偏差、时钟域风险和命名不一致。",
-        "物理实现调优，结合历史项目与工具日志建议下一轮 PPA 搜索方向。",
-        "验证回归分析，把海量失败日志整理成根因线索、优先级和负责人视图。",
-      ],
-      insight: [
-        "METHOD",
-        "高级的 EDA AI，不只是会回答问题，而是能理解设计意图。",
-        "我们把领域知识、工具链日志、设计约束和企业私有数据放在同一套可信推理框架中， 让 AI 的每一步建议都能被解释、被复核、被纳入真实项目流程。",
-      ],
-      contact: ["CONTACT", "准备让你的 EDA 流程拥有 AI 原生能力了吗？", "联系解决方案团队"],
-    },
-    en: {
-      title: "LuxEDA | AI for EDA",
-      hero: [
-        "AI FOR EDA",
-        "Bring intelligent collaboration into the chip design flow.",
-        "LuxEDA embeds large-model reasoning, constraint understanding, layout optimization, and verification feedback into EDA workflows for faster, steadier, and more explainable chip design.",
-      ],
-      heroButtons: ["Explore Platform", "View Platform"],
-      figcaption: ["AI Constraint Engine", "Design Space Intelligence"],
-      metrics: [
-        ["8.7x", "PPA exploration efficiency"],
-        ["37%", "Fewer timing-closure iterations"],
-        ["99.95%", "Traceable workflow execution"],
-        ["40%", "Less manual constraint review"],
-      ],
-      platformTitle: ["PLATFORM", "An AI-native EDA platform from specification understanding to signoff verification."],
-      platformCards: [
-        ["Spec-to-Constraint", "Extract constraint suggestions from specs, interface protocols, and historical projects to reduce early-stage rework."],
-        ["PPA Copilot", "Generate explainable optimization paths around performance, power, and area targets."],
-        ["Verification Loop", "Attribute simulation failures, coverage gaps, and regression drift into actionable next steps."],
-      ],
-      productsTitle: ["PRODUCTS", "Three intelligent workbenches for chip R&D teams."],
-      productCards: [
-        ["DIGITAL DESIGN", "LogicPilot", "An AI assistant for RTL, constraints, synthesis, and timing analysis with traceable reasoning.", "Learn More"],
-        ["ANALOG DESIGN", "AnalogMind", "Support topology exploration, parameter sweeps, and layout constraint management.", "Book Trial"],
-        ["SIGNOFF & QA", "Signoff Lens", "Unify DRC, LVS, STA, and regression data to surface risks and generate review summaries.", "View Solution"],
-      ],
-      solutionsTitle: ["SCENARIOS", "Put AI inside the EDA rhythm engineers already know."],
-      solutions: [
-        "Review RTL and constraints to find spec gaps, clock-domain risks, and naming inconsistencies.",
-        "Guide physical implementation tuning with historical projects and tool logs.",
-        "Turn large-scale regression failures into root-cause signals, priorities, and owner views.",
-      ],
-      insight: [
-        "METHOD",
-        "Advanced EDA AI does more than answer questions. It understands design intent.",
-        "We combine domain knowledge, toolchain logs, design constraints, and private enterprise data in a trusted reasoning framework so every AI suggestion can be explained, reviewed, and adopted.",
-      ],
-      contact: ["CONTACT", "Ready to make your EDA flow AI-native?", "Contact Solution Team"],
-    },
-  },
-  "/platform.html": {
-    zh: {
-      title: "平台 | LuxEDA",
-      hero: ["PLATFORM", "AI 原生的 EDA 协同平台。", "从规格理解、约束生成、PPA 探索到验证回归，LuxEDA 将 AI 能力嵌入芯片设计主流程。"],
-      cards: [
-        ["知识底座", "连接规格文档、历史项目、工具日志和专家规则，让模型理解企业自己的设计语境。"],
-        ["流程编排", "把综合、布局布线、STA、仿真和回归任务组织为可追踪、可复核的智能工作流。"],
-        ["解释闭环", "每一次建议都保留依据、版本和结果反馈，让 AI 不只是生成答案，而是参与工程闭环。"],
-      ],
-    },
-    en: {
-      title: "Platform | LuxEDA",
-      hero: ["PLATFORM", "An AI-native EDA collaboration platform.", "From specification understanding and constraint generation to PPA exploration and verification regression, LuxEDA embeds AI into the core chip design flow."],
-      cards: [
-        ["Knowledge Foundation", "Connect specs, historical projects, tool logs, and expert rules so models understand your design context."],
-        ["Flow Orchestration", "Organize synthesis, place and route, STA, simulation, and regression into traceable intelligent workflows."],
-        ["Explainable Loop", "Keep evidence, versions, and result feedback for every suggestion so AI participates in the engineering loop."],
-      ],
-    },
-  },
-  "/products.html": {
-    zh: {
-      title: "产品 | LuxEDA",
-      hero: ["PRODUCTS", "面向设计、验证与签核的智能工作台。", "三类产品覆盖数字设计、模拟设计和签核审查，让 AI 成为工程师身边稳定的协作者。"],
-      cards: [
-        ["LogicPilot", "辅助 RTL 审查、约束生成、综合结果分析和时序收敛建议。"],
-        ["AnalogMind", "支持拓扑探索、参数扫描、版图约束管理和经验复用。"],
-        ["Signoff Lens", "聚合 DRC、LVS、STA、仿真回归和审查摘要，提前暴露项目风险。"],
-      ],
-    },
-    en: {
-      title: "Products | LuxEDA",
-      hero: ["PRODUCTS", "Intelligent workbenches for design, verification, and signoff.", "Three product lines cover digital design, analog design, and signoff review, making AI a steady collaborator for engineers."],
-      cards: [
-        ["LogicPilot", "Assist RTL review, constraint generation, synthesis analysis, and timing-closure recommendations."],
-        ["AnalogMind", "Support topology exploration, parameter sweeps, layout constraint management, and experience reuse."],
-        ["Signoff Lens", "Unify DRC, LVS, STA, simulation regression, and review summaries to expose project risks early."],
-      ],
-    },
-  },
-  "/solutions.html": {
-    zh: {
-      title: "场景 | LuxEDA",
-      hero: ["SCENARIOS", "让 AI 进入真实芯片项目的关键节点。", "从前端到后端，从设计到验证，LuxEDA 适配工程团队已经熟悉的工具链和协作方式。"],
-      cards: [
-        ["约束审查", "自动发现时钟域、接口协议、命名规范和规格描述之间的不一致。"],
-        ["PPA 搜索", "结合历史实验和工具日志推荐下一轮优化方向，减少盲目试错。"],
-        ["验证回归", "从失败日志、覆盖率和版本差异中整理根因线索与优先级。"],
-      ],
-    },
-    en: {
-      title: "Scenarios | LuxEDA",
-      hero: ["SCENARIOS", "Bring AI into key moments of real chip projects.", "From front end to back end, from design to verification, LuxEDA fits the toolchains and collaboration patterns engineering teams already use."],
-      cards: [
-        ["Constraint Review", "Find inconsistencies across clock domains, interface protocols, naming rules, and specifications."],
-        ["PPA Search", "Recommend the next optimization direction using historical experiments and tool logs."],
-        ["Regression Analysis", "Organize root-cause signals and priorities from failure logs, coverage, and version differences."],
-      ],
-    },
-  },
-  "/method.html": {
-    zh: {
-      title: "方法 | LuxEDA",
-      hero: ["METHOD", "可解释、可追踪、可落地的 EDA AI。", "我们把领域模型、检索增强、流程编排和工程反馈放在一起，让 AI 建议经得起复核。"],
-      cards: [
-        ["领域语义", "让模型理解约束、时序、版图和验证上下文，而不是停留在普通文本问答。"],
-        ["私有知识", "在企业边界内连接设计资产和项目经验，保持数据安全与团队知识沉淀。"],
-        ["结果反馈", "把每轮工具结果反向写入智能体上下文，让下一次建议更贴近真实工程目标。"],
-      ],
-    },
-    en: {
-      title: "Method | LuxEDA",
-      hero: ["METHOD", "Explainable, traceable, deployable EDA AI.", "We combine domain models, retrieval augmentation, workflow orchestration, and engineering feedback so AI suggestions can stand up to review."],
-      cards: [
-        ["Domain Semantics", "Let models understand constraints, timing, layout, and verification context beyond generic text Q&A."],
-        ["Private Knowledge", "Connect design assets and project experience within enterprise boundaries while protecting data and know-how."],
-        ["Result Feedback", "Feed every tool result back into agent context so the next suggestion better matches engineering goals."],
-      ],
-    },
-  },
-};
-
-const normalizedPath = () => {
-  const path = window.location.pathname.replace(/\\/g, "/");
-  if (path.endsWith("/") || path.endsWith("/index.html")) return "/";
-  return `/${path.split("/").pop()}`;
-};
-
-const setText = (selector, text) => {
-  const element = document.querySelector(selector);
-  if (element) element.textContent = text;
-};
-
-const setTexts = (selector, values) => {
-  document.querySelectorAll(selector).forEach((element, index) => {
-    if (values[index] !== undefined) element.textContent = values[index];
-  });
-};
-
-const applyCommonCopy = (lang) => {
-  const copy = commonCopy[lang];
-  setTexts(".main-nav a", copy.nav);
-  setText(".header-action", copy.demo);
-  setTexts(".footer-pages a", copy.footerPages);
-  setText(".footer-about p", copy.footerAbout);
-  setTexts(".footer-contact p", copy.contact);
-  setText(".footer-bottom span", copy.copyright);
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-};
-
-const applyIndexCopy = (copy) => {
-  document.title = copy.title;
-  setText(".hero .eyebrow", copy.hero[0]);
-  setText(".hero h1", copy.hero[1]);
-  setText(".hero-lede", copy.hero[2]);
-  setTexts(".hero-actions .button", copy.heroButtons);
-  setTexts(".hero-visual figcaption span", copy.figcaption);
-
-  document.querySelectorAll(".metrics div").forEach((item, index) => {
-    const metric = copy.metrics[index];
-    if (!metric) return;
-    item.querySelector("strong").textContent = metric[0];
-    item.querySelector("span").textContent = metric[1];
+  langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.getAttribute("data-lang-btn"));
+    });
   });
 
-  setText("#platform .section-heading .eyebrow", copy.platformTitle[0]);
-  setText("#platform .section-heading h2", copy.platformTitle[1]);
-  document.querySelectorAll("#platform .interactive-tile").forEach((card, index) => {
-    const item = copy.platformCards[index];
-    if (!item) return;
-    card.querySelector("h3").textContent = item[0];
-    card.querySelector("p").textContent = item[1];
+  stepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      renderLoopStep(Number(btn.getAttribute("data-loop-step")));
+    });
   });
 
-  setText("#products .section-heading .eyebrow", copy.productsTitle[0]);
-  setText("#products .section-heading h2", copy.productsTitle[1]);
-  document.querySelectorAll("#products .product-card").forEach((card, index) => {
-    const item = copy.productCards[index];
-    if (!item) return;
-    card.querySelector("p").textContent = item[0];
-    card.querySelector("h3").textContent = item[1];
-    card.querySelector("span").textContent = item[2];
-    card.querySelector("a").textContent = item[3];
-  });
+  // Mobile nav toggle
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const mainNav = document.querySelector("[data-nav]");
+  if (navToggle && mainNav) {
+    navToggle.addEventListener("click", () => {
+      mainNav.classList.toggle("is-open");
+    });
+    mainNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => mainNav.classList.remove("is-open"));
+    });
+  }
 
-  setText("#solutions .section-heading .eyebrow", copy.solutionsTitle[0]);
-  setText("#solutions .section-heading h2", copy.solutionsTitle[1]);
-  setTexts("#solutions .solution-list p", copy.solutions);
+  // Video overlay & hero CTA play
+  const video = document.getElementById("hero-video");
+  const overlay = document.querySelector("[data-video-overlay]");
+  const playHeroBtn = document.querySelector("[data-play-hero]");
 
-  setText("#insight .eyebrow", copy.insight[0]);
-  setText("#insight h2", copy.insight[1]);
-  setText("#insight p:last-child", copy.insight[2]);
+  function playFilm() {
+    if (!video) return;
+    video.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (overlay) overlay.classList.add("is-hidden");
+    video.play().catch(() => {});
+  }
 
-  setText("#contact .eyebrow", copy.contact[0]);
-  setText("#contact h2", copy.contact[1]);
-  setText("#contact .button", copy.contact[2]);
-};
+  if (overlay && video) {
+    overlay.addEventListener("click", playFilm);
+    video.addEventListener("play", () => overlay.classList.add("is-hidden"));
+    video.addEventListener("ended", () => overlay.classList.remove("is-hidden"));
+  }
+  if (playHeroBtn) {
+    playHeroBtn.addEventListener("click", playFilm);
+  }
 
-const applySubpageCopy = (copy) => {
-  document.title = copy.title;
-  setText(".sub-hero .eyebrow", copy.hero[0]);
-  setText(".sub-hero h1", copy.hero[1]);
-  setText(".sub-hero p:last-child", copy.hero[2]);
-  document.querySelectorAll(".sub-grid .interactive-tile").forEach((card, index) => {
-    const item = copy.cards[index];
-    if (!item) return;
-    card.querySelector("h2").textContent = item[0];
-    card.querySelector("p").textContent = item[1];
-  });
-};
-
-const applyLanguage = (lang) => {
-  const safeLang = lang === "en" ? "en" : "zh";
-  const page = pageCopy[normalizedPath()] || pageCopy["/"];
-  applyCommonCopy(safeLang);
-
-  if (normalizedPath() === "/") {
-    applyIndexCopy(page[safeLang]);
+  // Reveal on scroll
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
   } else {
-    applySubpageCopy(page[safeLang]);
+    reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  langButtons.forEach((button) => {
-    const isActive = button.dataset.langSwitch === safeLang;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-
-  localStorage.setItem("luxeda-language", safeLang);
-};
-
-langButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    applyLanguage(button.dataset.langSwitch);
-  });
-});
-
-applyLanguage(localStorage.getItem("luxeda-language") || "zh");
+  applyLanguage(currentLang);
+})();
