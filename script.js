@@ -1,9 +1,14 @@
 (() => {
   const i18n = {
     zh: {
+      "nav.demo": "演示视频",
       "nav.lab": "实测交互",
       "nav.mem": "工程记忆",
       "nav.contact": "联系我们",
+      "demo.title": "看一遍，就知道它怎么在产线干活。",
+      "demo.sub": "划到此处自动静音播放，避免打扰；随时点击右上角开启声音。",
+      "demo.unmute": "默认静音 · 点击开声",
+      "demo.mute": "已开启声音 · 点击静音",
       "hero.title": "让计算光刻<br />自主运行。",
       "hero.sub": "面向晶圆厂与掩模制造端。原生操作 Calibre，自动写 Recipe、修报错、做全区收敛。",
       "hero.play": "观看完整演示",
@@ -44,9 +49,14 @@
       "contact.sub": "欢迎晶圆厂、掩模厂及计算光刻团队联系我们，预约真实版图演示与联合评估。",
     },
     en: {
+      "nav.demo": "Film",
       "nav.lab": "Interactive Lab",
       "nav.mem": "Memory",
       "nav.contact": "Contact",
+      "demo.title": "Watch it run in a real fab loop.",
+      "demo.sub": "Auto-plays silently as you scroll into view. Toggle sound anytime in the top right.",
+      "demo.unmute": "Muted · Click for Sound",
+      "demo.mute": "Sound On · Click to Mute",
       "hero.title": "Autonomous<br />Computational Lithography.",
       "hero.sub": "Built for fabs and mask shops. Native Calibre control—writing recipes, fixing errors, and converging full-region EPE.",
       "hero.play": "Watch Full Film",
@@ -157,6 +167,7 @@
     langBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.langBtn === lang));
     renderMemStage(memIndex);
     updateAutoBtnText();
+    syncSoundLabel();
   }
   langBtns.forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.langBtn)));
 
@@ -315,6 +326,45 @@
       memAuto = !memAuto;
       updateAutoBtnText();
     });
+  }
+
+  // Scroll-triggered muted autoplay video + Sound toggle
+  const scrollVideo = document.getElementById("scroll-video");
+  const soundToggle = document.getElementById("sound-toggle");
+  const soundIcon = document.getElementById("sound-icon");
+  const soundLabel = document.getElementById("sound-label");
+
+  function syncSoundLabel() {
+    if (!scrollVideo || !soundIcon || !soundLabel) return;
+    const isMuted = scrollVideo.muted;
+    soundIcon.textContent = isMuted ? "🔇" : "🔊";
+    soundLabel.textContent = isMuted ? i18n[lang]["demo.unmute"] : i18n[lang]["demo.mute"];
+  }
+
+  if (soundToggle && scrollVideo) {
+    soundToggle.addEventListener("click", () => {
+      scrollVideo.muted = !scrollVideo.muted;
+      if (scrollVideo.paused) scrollVideo.play().catch(() => {});
+      syncSoundLabel();
+    });
+    scrollVideo.addEventListener("volumechange", syncSoundLabel);
+  }
+
+  if (scrollVideo && "IntersectionObserver" in window) {
+    scrollVideo.muted = true;
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            scrollVideo.play().catch(() => {});
+          } else {
+            scrollVideo.pause();
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    videoObserver.observe(scrollVideo);
   }
 
   applyLang(lang);

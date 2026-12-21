@@ -34,6 +34,7 @@
         </button>
 
         <nav class="main-nav" data-nav>
+          <a href="#demo" data-i18n="nav.demo">演示视频</a>
           <a href="#lab" data-i18n="nav.lab">实测交互</a>
           <a href="#memory" data-i18n="nav.mem">工程记忆</a>
           <a href="#contact" data-i18n="nav.contact">联系我们</a>
@@ -99,11 +100,42 @@
         </div>
       </section>
 
+      <!-- SCROLL-TRIGGERED MUTED AUTOPLAY DEMO VIDEO -->
+      <section class="section section-demo" id="demo">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 / PRODUCT FILM</p>
+            <h2 data-i18n="demo.title">看一遍，就知道它怎么在产线干活。</h2>
+            <p class="section-sub" data-i18n="demo.sub">
+              划到此处自动静音播放，避免打扰；随时点击右上角开启声音。
+            </p>
+          </div>
+
+          <div class="demo-frame">
+            <video
+              id="scroll-video"
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              poster="./assets/still-optical-stack.jpg"
+            >
+              <source src="./assets/zeroshot-agent-demo.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="sound-toggle" id="sound-toggle" aria-label="Toggle video sound">
+              <span id="sound-icon">🔇</span>
+              <span id="sound-label" data-i18n="demo.unmute">默认静音 · 点击开声</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- INTERACTIVE SILICON LITHOGRAPHY STAGE (DYNAMIC SPLIT WIPER + LAYERS) -->
       <section class="section section-stage" id="lab">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">01 / LIVE LITHOGRAPHY VIEW</p>
+            <p class="kicker">02 / LIVE LITHOGRAPHY VIEW</p>
             <h2 data-i18n="lab.title">直接看真实版图，拖一拖就有对比。</h2>
             <p class="section-sub" data-i18n="lab.sub">
               全部基于真实商业光刻工具实测。你可以拖动扫描线对比优化前后的热点轮廓，也可以切换查看同一区域的掩模、光刻胶与工艺窗口。
@@ -211,7 +243,7 @@
       <section class="section section-memory" id="memory">
         <div class="wrap">
           <div class="section-head">
-            <p class="kicker">02 / ENGINEERING MEMORY</p>
+            <p class="kicker">03 / ENGINEERING MEMORY</p>
             <h2 data-i18n="mem.title">记住什么有效，也记住哪里会踩坑。</h2>
             <p class="section-sub" data-i18n="mem.sub">
               把产线调参经验从提示词里拿出来：可随时增删改的外部规则库，加上编译后的轻量物理直觉，越跑越快、越用越准。
