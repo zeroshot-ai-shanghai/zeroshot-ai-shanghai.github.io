@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuxEDA | AI for EDA</title>
+    <meta
+      name="description"
+      content="LuxEDA 是面向芯片设计自动化的 AI for EDA 平台官网首页。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="home-page">
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="LuxEDA 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>LuxEDA</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="打开导航" data-nav-toggle>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" data-nav>
+        <a href="./index.html">主页</a>
+        <a href="./platform.html">平台</a>
+        <a href="./products.html">产品</a>
+        <a href="./solutions.html">场景</a>
+        <a href="./method.html">方法</a>
+      </nav>
+
+      <div class="header-tools">
+        <a class="header-action" href="#contact">预约演示</a>
+        <div class="language-switch" aria-label="语言切换">
+          <button type="button" data-lang-switch="zh">中</button>
+          <span>|</span>
+          <button type="button" data-lang-switch="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="home-light-zone">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow" style="font-size: 24px;">AI FOR EDA</p>
+            <h1 id="hero-title">让芯片设计流程进入智能协同的新阶段。</h1>
+            <p class="hero-lede">
+              LuxEDA 将大模型推理、约束理解、版图优化和验证闭环融入 EDA 工作流，
+              为数字芯片、模拟电路和先进封装团队提供更快、更稳、更可解释的设计效率。
+            </p>
+            <div class="hero-actions" aria-label="主要操作">
+              <a class="button button-primary" href="#products">探索平台</a>
+              <a class="button button-primary" href="#products">查看平台</a>
+            </div>
+          </div>
+
+          <figure class="hero-visual" aria-label="LuxEDA AI for EDA 概念图">
+            <img src="./assets/hero-processor.png" alt="黑色芯片版图与紫色智能线路" />
+            <figcaption>
+              <span>AI Constraint Engine</span>
+              <span>Design Space Intelligence</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="metrics" aria-label="平台指标">
+          <div>
+            <strong>8.7x</strong>
+            <span>PPA 探索效率提升</span>
+          </div>
+          <div>
+            <strong>37%</strong>
+            <span>时序收敛迭代减少</span>
+          </div>
+          <div>
+            <strong>99.95%</strong>
+            <span>流程可追溯执行</span>
+          </div>
+          <div>
+            <strong>40%</strong>
+            <span>人工约束检查减少</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="home-dark-zone">
+        <section class="platform section-band" id="platform">
+        <div class="section-heading">
+          <p class="eyebrow">PLATFORM</p>
+          <h2>从规格理解到签核验证，一套 AI 原生的 EDA 协同平台。</h2>
+        </div>
+        <div class="platform-grid interactive-grid">
+          <article class="interactive-tile">
+            <span class="accent-line"></span>
+            <h3>Spec-to-Constraint</h3>
+            <p>从设计规格、接口协议和历史项目中提取约束建议，降低早期遗漏带来的返工风险。</p>
+          </article>
+          <article class="interactive-tile">
+            <span class="accent-line accent-purple"></span>
+            <h3>PPA Copilot</h3>
+            <p>围绕性能、功耗和面积目标生成可解释的优化路径，让设计空间探索更有方向。</p>
+          </article>
+          <article class="interactive-tile">
+            <span class="accent-line accent-purple-soft"></span>
+            <h3>Verification Loop</h3>
+            <p>自动归因仿真失败、覆盖率缺口和回归波动，把验证问题快速转化为下一步行动。</p>
+          </article>
+        </div>
+        </section>
+
+        <section class="products" id="products" aria-labelledby="products-title">
+        <div class="section-heading">
+          <p class="eyebrow">PRODUCTS</p>
+          <h2 id="products-title">为芯片研发团队准备的三类智能工作台。</h2>
+        </div>
+        <div class="product-grid interactive-grid">
+          <article class="product-card interactive-tile">
+            <p>DIGITAL DESIGN</p>
+            <h3>LogicPilot</h3>
+            <span>面向 RTL、约束、综合和时序分析的 AI 助手，保留每一次建议的依据。</span>
+            <a href="#contact">了解详情</a>
+          </article>
+          <article class="product-card interactive-tile">
+            <p>ANALOG DESIGN</p>
+            <h3>AnalogMind</h3>
+            <span>辅助拓扑搜索、参数扫描和版图约束管理，让模拟设计经验可复用、可沉淀。</span>
+            <a href="#contact">预约试用</a>
+          </article>
+          <article class="product-card interactive-tile">
+            <p>SIGNOFF & QA</p>
+            <h3>Signoff Lens</h3>
+            <span>聚合 DRC、LVS、STA 和回归数据，提前暴露风险并生成审查摘要。</span>
+            <a href="#contact">查看方案</a>
+          </article>
+        </div>
+        </section>
+
+        <section class="solutions section-band" id="solutions">
+        <div class="split-layout">
+          <div class="section-heading">
+            <p class="eyebrow">SCENARIOS</p>
+            <h2>把 AI 放进工程师熟悉的 EDA 节奏，而不是另起一套流程。</h2>
+          </div>
+          <div class="solution-list">
+            <div>
+              <span>01</span>
+              <p>RTL 与约束协同审查，自动发现规格偏差、时钟域风险和命名不一致。</p>
+            </div>
+            <div>
+              <span>02</span>
+              <p>物理实现调优，结合历史项目与工具日志建议下一轮 PPA 搜索方向。</p>
+            </div>
+            <div>
+              <span>03</span>
+              <p>验证回归分析，把海量失败日志整理成根因线索、优先级和负责人视图。</p>
+            </div>
+          </div>
+        </div>
+        </section>
+
+        <section class="insight" id="insight">
+        <div class="insight-panel">
+          <p class="eyebrow">METHOD</p>
+          <h2>高级的 EDA AI，不只是会回答问题，而是能理解设计意图。</h2>
+          <p>
+            我们把领域知识、工具链日志、设计约束和企业私有数据放在同一套可信推理框架中，
+            让 AI 的每一步建议都能被解释、被复核、被纳入真实项目流程。
+          </p>
+        </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">CONTACT</p>
+        <h2 id="contact-title">准备让你的 EDA 流程拥有 AI 原生能力了吗？</h2>
+        <a class="button button-primary" href="mailto:hello@luxeda.example">联系解决方案团队</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" aria-labelledby="footer-title">
+      <div class="footer-inner">
+        <section class="footer-about">
+          <a class="footer-brand" href="#top" aria-label="LuxEDA 首页">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span id="footer-title">LuxEDA</span>
+          </a>
+          <p>
+            LuxEDA 专注于 AI for EDA，以大模型、知识工程和设计自动化技术为核心，
+            为芯片研发团队提供约束理解、PPA 优化、验证分析和签核辅助能力，
+            帮助复杂芯片设计流程更快收敛、更可解释、更易协同。
+          </p>
+        </section>
+
+        <nav class="footer-pages" aria-label="页脚页面导航">
+          <h2>Pages</h2>
+          <div>
+            <a href="./index.html">主页</a>
+            <a href="./platform.html">AI for EDA</a>
+            <a href="./products.html">LogicPilot</a>
+            <a href="./solutions.html">设计场景</a>
+            <a href="./method.html">方法体系</a>
+            <a href="./products.html">AnalogMind</a>
+            <a href="./products.html">Signoff Lens</a>
+            <a href="./platform.html">PPA Copilot</a>
+            <a href="./solutions.html">验证回归</a>
+            <a href="#contact">预约演示</a>
+          </div>
+        </nav>
+
+        <section class="footer-contact">
+          <h2>Contact</h2>
+          <p>上海总部：上海市浦东新区张江高科技园区</p>
+          <p>研发中心：北京 · 深圳 · Santa Clara, CA</p>
+          <p>商务合作：bd@luxeda.example</p>
+          <p>加入 LuxEDA：hr@luxeda.example</p>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright © 2026 LuxEDA Inc. All rights reserved.</span>
+        <a href="#top" aria-label="返回顶部">↑</a>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
