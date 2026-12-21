@@ -318,17 +318,17 @@ img {
 .hero-stack {
   position: relative;
   width: 340px;
-  height: 360px;
+  height: 410px;
   perspective: 1100px;
 }
 
 .stack-card {
   position: absolute;
-  left: 20px;
-  width: 300px;
+  left: 35px;
+  width: 270px;
   background: #ffffff;
   border-radius: 14px;
-  padding: 8px;
+  padding: 7px;
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.14);
   transform: rotateX(54deg) rotateZ(-36deg);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -362,12 +362,12 @@ img {
 }
 
 .stack-target {
-  top: 132px;
+  top: 112px;
   z-index: 1;
 }
 
 .stack-mask {
-  top: 66px;
+  top: 56px;
   z-index: 2;
 }
 
@@ -385,7 +385,9 @@ img {
 }
 
 .stack-footnote {
-  margin-top: 28px;
+  position: relative;
+  z-index: 4;
+  margin-top: 8px;
   font-size: 12px;
   color: #8e8e98;
   text-align: center;
@@ -591,10 +593,10 @@ img {
 }
 
 .microscope-canvas {
-  background: #ffffff;
+  background: #fbfbfd;
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 12px;
+  padding: 6px;
   aspect-ratio: 1 / 1;
   max-height: 460px;
   width: 100%;
@@ -722,7 +724,7 @@ img {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .enmem-card {
@@ -732,8 +734,7 @@ img {
   padding: 28px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 26px;
 }
 
 .enmem-card-head h3 {

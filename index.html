@@ -111,17 +111,17 @@
           </div>
           <div>
             <span>EDGE EPE REDUCTION</span>
-            <strong>&gt;50 <small>%</small></strong>
+            <strong>&gt;50<small>%</small></strong>
             <p data-i18n="sig.2">关键边偏差大幅收敛，同步权衡全区域副作用</p>
           </div>
           <div>
             <span>VS RAW ACTOR</span>
-            <strong>-33.3 <small>%</small></strong>
-            <p data-i18n="sig.3">VPEvolve 跨窗口最大 EPE 显著优于原生大模型</p>
+            <strong>-33.3<small>%</small></strong>
+            <p data-i18n="sig.3">VPEvolve 最大 EPE 显著优于原生大模型</p>
           </div>
           <div>
             <span>UNSEEN OOD HIT</span>
-            <strong>82.4 <small>%</small></strong>
+            <strong>82.4<small>%</small></strong>
             <p data-i18n="sig.4">EnMem 在未见高密度版图上的 Top-1 命中率</p>
           </div>
         </div>
@@ -146,7 +146,7 @@
               controls
               playsinline
               preload="metadata"
-              poster="./assets/still-title-dark.jpg"
+              poster="./assets/still-optical-stack.jpg"
             >
               <source src="./assets/zeroshot-agent-demo.mp4" type="video/mp4" />
             </video>
@@ -174,20 +174,20 @@
           <div class="microscope-panel">
             <div class="microscope-left">
               <div class="segmented" role="tablist" aria-label="Physical layer selector">
-                <button type="button" class="active" data-layer-btn="target">01 Target</button>
-                <button type="button" data-layer-btn="mask">02 Mask + SRAF</button>
+                <button type="button" data-layer-btn="target">01 Target</button>
+                <button type="button" class="active" data-layer-btn="mask">02 Mask + SRAF</button>
                 <button type="button" data-layer-btn="resist">03 Resist</button>
                 <button type="button" data-layer-btn="pvb">04 PV Band</button>
               </div>
               <div class="microscope-canvas">
                 <img
                   id="microscope-img"
-                  src="./assets/litho/metal1-11-core-target.png"
+                  src="./assets/litho/metal1-11-core-mask_view.png"
                   alt="Measured Metal lithography layer"
                 />
               </div>
               <p class="microscope-caption" id="microscope-caption">
-                真实密集金属层核心区 · 目标硅片版图几何（Target Geometry）
+                真实密集金属层核心区 · 修正后 OPC 掩模图形与 SRAF 辅助特征
               </p>
             </div>
 
@@ -212,12 +212,12 @@
               <div class="vp-metrics">
                 <div class="vp-metric">
                   <span>MAX EPE REDUCTION</span>
-                  <strong>-33.3 <small>%</small></strong>
+                  <strong>-33.3<small>%</small></strong>
                   <em data-i18n="vp.gain">较 Raw Actor 显著降低</em>
                 </div>
                 <div class="vp-metric">
                   <span>SIGN-OFF LOOP</span>
-                  <strong>100 <small>%</small></strong>
+                  <strong>100<small>%</small></strong>
                   <em data-i18n="vp.native">真实商业光刻工具闭环验证</em>
                 </div>
               </div>
@@ -290,17 +290,17 @@
               <div class="enmem-pillar">
                 <span class="pillar-tag">LAYER 1A · EXPLICIT BANK</span>
                 <h4 data-i18n="em.p1.t">显式规则库（可审计、可随时撤销）</h4>
-                <p data-i18n="em.p1.d">所有产线经验以显式记录存放在权重之外，过时工艺规则可原位失效，无需污染底模。</p>
+                <p data-i18n="em.p1.d">产线经验以显式记录存于权重之外，过时规则可原位失效。</p>
               </div>
               <div class="enmem-pillar">
                 <span class="pillar-tag">LAYER 1B · FAST CHANNEL</span>
                 <h4 data-i18n="em.p2.t">在线快速纠错与安全清空</h4>
-                <p data-i18n="em.p2.d">在线捕获最新异常与边界失效，并在下一轮编译后自动清空缓存，杜绝规则漂移。</p>
+                <p data-i18n="em.p2.d">在线捕获最新边界失效，编译后自动清空缓存以防漂移。</p>
               </div>
               <div class="enmem-pillar">
                 <span class="pillar-tag">LAYER 2 · BRIER ENCODER</span>
                 <h4 data-i18n="em.p3.t">校准直觉编码器 · -92% Prompt 消耗</h4>
-                <p data-i18n="em.p3.d">输出带置信度校准的候选排序，兼顾高准确率与低开销，支持内网私有化部署。</p>
+                <p data-i18n="em.p3.d">输出带置信度校准的候选排序，支持产线内网私有化部署。</p>
               </div>
             </div>
           </div>

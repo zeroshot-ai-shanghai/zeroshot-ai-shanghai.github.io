@@ -15,7 +15,7 @@
       "hero.stackNote": "真实 Calibre 实测金属层多层物理证据",
       "sig.1": "原生编写 Recipe、查 MRC、遇错自愈重跑",
       "sig.2": "关键边偏差大幅收敛，同步权衡全区域副作用",
-      "sig.3": "VPEvolve 跨窗口最大 EPE 显著优于原生大模型",
+      "sig.3": "VPEvolve 最大 EPE 显著优于原生大模型",
       "sig.4": "EnMem 在未见高密度版图上的 Top-1 命中率",
       "film.title": "你定目标。<br /><em>Agent 自主迭代。</em>",
       "film.desc":
@@ -34,11 +34,11 @@
         "将规则编辑与快速执行分离：把真实 Calibre 光刻试错经验编译进校准编码器，大幅削减 Prompt 依赖，在未见高密度版图上实现高命中率的候选筛选。",
       "em.hf": "🤗 Hugging Face 开源权重 ↗",
       "em.p1.t": "显式规则库（可审计、可随时撤销）",
-      "em.p1.d": "所有产线经验以显式记录存放在权重之外，过时工艺规则可原位失效，无需污染底模。",
+      "em.p1.d": "产线经验以显式记录存于权重之外，过时规则可原位失效。",
       "em.p2.t": "在线快速纠错与安全清空",
-      "em.p2.d": "在线捕获最新异常与边界失效，并在下一轮编译后自动清空缓存，杜绝规则漂移。",
+      "em.p2.d": "在线捕获最新边界失效，编译后自动清空缓存以防漂移。",
       "em.p3.t": "校准直觉编码器 · -92% Prompt 消耗",
-      "em.p3.d": "输出带置信度校准的候选排序，兼顾高准确率与低开销，支持内网私有化部署。",
+      "em.p3.d": "输出带置信度校准的候选排序，支持产线内网私有化部署。",
       "contact.title": "面向晶圆制造与掩模产线，<br /><em>预约联合评估。</em>",
       "contact.desc":
         "支持产线内网私有化部署，PDK、光刻模型与版图数据全程不出厂。欢迎 Foundry、Mask Shop 与计算光刻团队联系交流。",
@@ -112,7 +112,7 @@
   };
 
   let currentLang = localStorage.getItem("zeroshot_lang") === "en" ? "en" : "zh";
-  let currentLayer = "target";
+  let currentLayer = "mask";
 
   const langBtns = document.querySelectorAll("[data-lang-btn]");
   const layerBtns = document.querySelectorAll("[data-layer-btn]");
